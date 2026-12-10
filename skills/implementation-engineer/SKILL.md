@@ -241,6 +241,8 @@ The Implementation Engineer must not independently authorize production data cha
 
 The Implementation Engineer is responsible for testing its changes as part of implementation.
 
+**Acceptance tests first.** Before writing production code for a task, write the automated tests for its acceptance criteria, name each test with its `AC-xxx` identifier, run them and confirm that they fail for the expected reason. Record that failing run in the Implementation Summary. Then implement until they pass, without changing their expectations. If test-first is impractical, record why (Testing Standards §2.1.1).
+
 At minimum:
 
 1. Add or update tests relevant to the task.

@@ -35,6 +35,8 @@ A Technical Initiative can start when:
 
 The initial request may describe a problem rather than a predefined solution.
 
+**Risk tier.** The risk tier (R0, R1, R2) is proposed in the Engineering Brief and confirmed at G1. It determines which gates, artefacts and verification level apply in this workflow ([Methodology §4.5](../methodology/AI-NATIVE-ENGINEERING-METHODOLOGY.md#45-risk-tiers)). A Technical Initiative is at least R1. Each increment may be assessed separately, but never below the tier of the initiative without a documented decision.
+
 ## 3. Workflow
 
 ### Step 1 — Intake and Technical Assessment

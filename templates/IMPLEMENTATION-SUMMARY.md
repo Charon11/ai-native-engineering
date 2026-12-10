@@ -1,17 +1,22 @@
+---
+id: IMPL-000
+type: implementation-summary
+change: CHG-000
+title: TODO
+status: DRAFT  # DRAFT | COMPLETE (no approval gate: reviewed at G5)
+version: 1.0
+owner: TODO
+created: TODO  # YYYY-MM-DD
+code_reference: TODO  # branch, commit or pull request
+---
 # Implementation Summary
 
-## Document Information
+## Related Artefacts
 
-| Field | Value |
+| Artefact | Reference |
 |---|---|
-| ID | `IMPL-[TODO]` |
-| Related Change | `CHG-[TODO]` |
-| Status | DRAFT |
-| Version | 1.0 |
-| Created | [TODO] |
 | Implementation Agent / Engineer | [TODO] |
 | Implementation Plan | [Link] |
-| Code Reference | [Branch / Commit / Pull Request] |
 
 ## 1. Summary
 
@@ -45,11 +50,14 @@ Every task from the approved plan must appear, including incomplete ones.
 
 | Check | Command | Result | Evidence |
 |---|---|---|---|
+| Acceptance tests before implementation | [TODO] | Fail (expected) / Not Executed | [Output or reference of the failing run] |
 | Build | [TODO] | Pass / Fail / Not Executed | [Output or reference] |
 | Unit Tests | [TODO] | Pass / Fail / Not Executed | [Output or reference] |
 | Static Analysis | [TODO] | Pass / Fail / Not Executed | [Output or reference] |
 
 Report only checks that were actually executed as Pass or Fail. Never report an unexecuted check as passed.
+
+If the acceptance tests could not be written before the implementation, explain why here (Testing Standards §2.1.1).
 
 ## 7. Deviations from the Approved Plan
 

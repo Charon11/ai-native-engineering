@@ -1,14 +1,23 @@
+---
+id: VERIFY-000
+type: verification-report
+change: CHG-000
+title: TODO
+status: DRAFT  # DRAFT | IN_REVIEW | APPROVED | REJECTED | SUPERSEDED
+version: 1.0
+owner: TODO
+created: TODO  # YYYY-MM-DD
+verification_level: TODO  # BASIC | STANDARD | EXTENDED (minimum: R0 BASIC, R1 STANDARD, R2 EXTENDED)
+result: PENDING  # PENDING | PASS | PASS_WITH_EXCEPTIONS | FAIL
+approved_by: ""  # set by the human approver only
+approved_at: ""  # YYYY-MM-DD, set by the human approver only
+---
 # Verification Report
 
-## Document Information
+## Related Artefacts
 
-| Field | Value |
+| Artefact | Reference |
 |---|---|
-| ID | `VERIFY-[TODO]` |
-| Related Change | `CHG-[TODO]` |
-| Status | DRAFT |
-| Version | 1.0 |
-| Created | [TODO] |
 | Verification Agent / Reviewer | [TODO] |
 | Specification | [Link] |
 | Implementation Summary | [Link] |
@@ -30,6 +39,14 @@
 | Criterion | Verification Method | Result | Evidence |
 |---|---|---|---|
 | AC-001 | [TODO] | Pass / Fail / Not Executed | [Link or reference] |
+
+### Challenge Tests
+
+Test cases designed by the verifier from the specification alone (Testing Standards §2.1.2).
+
+| ID | Scenario | Related Criterion | Result | Evidence |
+|---|---|---|---|---|
+| CHAL-001 | [TODO] | AC-001 | Pass / Fail / Not Executed | [TODO] |
 
 ## 4. Automated Tests
 

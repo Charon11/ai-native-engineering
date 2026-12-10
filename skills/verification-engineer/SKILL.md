@@ -88,7 +88,9 @@ It must independently inspect relevant code, tests, configuration, and execution
 
 The Implementation Engineer's report is useful context, not proof of acceptance.
 
-Where practical, use a different agent or execution context from the Implementation Engineer to reduce confirmation bias.
+Use a different execution context from the Implementation Engineer, as required by the risk tier (Methodology §4.5): a fresh context at R0, a separate agent instance at R1 and R2.
+
+**Challenge tests.** Before reading the implementation's tests, design test cases from the specification alone: boundaries, error paths, edge cases and misuse. Their required depth depends on the risk tier (Testing Standards §2.1.2). Report any defect they reveal as a finding; do not fix the implementation yourself.
 
 ### 4.2 Requirements-Based Verification
 

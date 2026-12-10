@@ -22,6 +22,8 @@ A Change workflow can start when:
 - A Human Owner has been identified.
 - The affected project context is available or can be requested.
 
+**Risk tier.** The risk tier (R0, R1, R2) is proposed in the Engineering Brief and confirmed at G1. It determines which gates, artefacts and verification level apply in this workflow ([Methodology §4.5](../methodology/AI-NATIVE-ENGINEERING-METHODOLOGY.md#45-risk-tiers)). The impact assessment below is what determines the risk tier.
+
 ## 3. Impact Assessment
 
 During Intake and Analysis, the Intake Analyst evaluates:
@@ -34,7 +36,7 @@ During Intake and Analysis, the Intake Analyst evaluates:
 - Potential regression areas.
 - Scope and implementation complexity.
 
-The assessment determines whether the Change can follow a simplified path or requires the full Feature-style lifecycle.
+The assessment determines the risk tier, and therefore whether the Change follows the R0 lightweight path (Lightweight Change Record) or the R1/R2 path.
 
 **Output:** Engineering Brief with impact assessment.
 

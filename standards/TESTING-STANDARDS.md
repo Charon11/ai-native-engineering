@@ -37,7 +37,34 @@ Tests must be derived from requirements and acceptance criteria.
 - Tests must verify observable behavior rather than internal implementation details.
 - Missing or ambiguous acceptance criteria must be escalated.
 
-Tests should be traceable to requirement and acceptance criterion identifiers.
+Tests must be traceable to acceptance criterion identifiers. Each automated acceptance test names the identifier it verifies (for example `AC-003` in the test name or display name), so that traceability can be checked automatically (`tooling/check_artefacts.py`).
+
+### 2.1.1 Acceptance Tests First
+
+Acceptance criteria are turned into executable tests before the implementation is written:
+
+1. After plan approval (G4), the first implementation task writes the automated tests for the acceptance criteria in scope.
+2. These tests are executed and must **fail for the expected reason** before the implementation starts. The failing run is recorded as evidence.
+3. The implementation is then written to make them pass, without changing their expectations.
+4. For a Bug Fix, the regression test must reproduce the defect before the correction.
+
+Changing an acceptance test after it was written requires a change to the approved acceptance criterion, not just a code change.
+
+When a test-first approach is impractical (for example exploratory UI work), the reason is recorded in the Implementation Summary, and the tests must still exist before verification.
+
+### 2.1.2 Challenge Tests During Verification
+
+The Verification Engineer does not rely only on the tests written by the Implementation Engineer, which share the implementer's assumptions.
+
+The verifier designs additional test cases from the specification alone (boundaries, error paths, edge cases, misuse), without reading the implementation tests first:
+
+| Risk tier | Challenge tests |
+|---|---|
+| R0 | Recommended for the changed behaviour |
+| R1 | Required for each Must requirement |
+| R2 | Required for every acceptance criterion, and for each security-relevant behaviour |
+
+Challenge tests that reveal a defect are reported as findings and added to the test suite through the implementation task, so that the verifier does not silently modify the implementation.
 
 ### 2.2 Risk-based Testing
 
@@ -301,9 +328,10 @@ AI agents creating or executing tests must:
 7. Keep tests deterministic and independent.
 8. Use realistic and controlled test data.
 9. Execute the tests they report as executed.
-10. Report failures, skipped tests, and environmental limitations.
-11. Avoid modifying tests simply to make an implementation pass.
-12. Escalate when requirements are ambiguous or expected behavior is unclear.
+10. Write acceptance tests before the implementation and record that they failed first (§2.1.1).
+11. Report failures, skipped tests, and environmental limitations.
+12. Avoid modifying tests simply to make an implementation pass.
+13. Escalate when requirements are ambiguous or expected behavior is unclear.
 
 An agent must never claim that a test passed unless it actually executed and observed a successful result.
 

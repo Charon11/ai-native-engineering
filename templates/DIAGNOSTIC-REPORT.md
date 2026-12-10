@@ -1,17 +1,24 @@
+---
+id: DIAG-000
+type: diagnostic-report
+change: CHG-000
+title: TODO
+status: DRAFT  # DRAFT | IN_REVIEW | APPROVED | REJECTED | SUPERSEDED
+version: 1.0
+owner: TODO
+created: TODO  # YYYY-MM-DD
+reproduction: TODO  # REPRODUCED | PARTIALLY_REPRODUCED | NOT_REPRODUCED | BLOCKED
+approved_by: ""  # set by the human approver only
+approved_at: ""  # YYYY-MM-DD, set by the human approver only
+---
 # Diagnostic Report
 
 Used by the Bug Fix workflow (reproduction and diagnosis steps).
 
-## Document Information
+## Related Artefacts
 
-| Field | Value |
+| Artefact | Reference |
 |---|---|
-| ID | `DIAG-[TODO]` |
-| Related Change | `CHG-[TODO]` |
-| Status | DRAFT |
-| Version | 1.0 |
-| Created | [TODO] |
-| Owner | [TODO] |
 | Engineering Brief | [Link] |
 
 ## 1. Observed Behaviour

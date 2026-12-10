@@ -1,17 +1,19 @@
+---
+id: CHG-000
+type: brief
+change: CHG-000
+title: TODO
+status: DRAFT  # DRAFT | IN_REVIEW | APPROVED | REJECTED | SUPERSEDED
+version: 1.0
+owner: TODO
+created: TODO  # YYYY-MM-DD
+work_type: TODO  # FEATURE | CHANGE | BUG_FIX | TECHNICAL_INITIATIVE
+risk_tier: TODO  # R0 | R1 | R2 (R0 uses LIGHTWEIGHT-CHANGE.md)
+requester: TODO
+approved_by: ""  # set by the human approver only
+approved_at: ""  # YYYY-MM-DD, set by the human approver only
+---
 # Engineering Brief
-
-## Document Information
-
-| Field | Value |
-|---|---|
-| ID | `CHG-[TODO]` |
-| Title | [TODO] |
-| Status | DRAFT |
-| Version | 1.0 |
-| Created | [TODO] |
-| Requester | [TODO] |
-| Owner | [TODO] |
-| Work Classification | Feature / Change / Bug Fix / Technical Initiative |
 
 ## 1. Original Request
 
@@ -73,15 +75,39 @@
 
 [Explain why this classification was selected.]
 
-**Expected lifecycle:**
+## 11. Risk Tier
 
-[Full / Proportionate / Targeted]
+**Proposed tier:** R0 / R1 / R2 (definitions: Methodology §4.5)
 
-## 11. Initial Assessment
+Check every criterion that applies. The highest matching tier wins.
+
+| Criterion | Tier | Applies |
+|---|---|---|
+| Changes authentication, authorisation or a security boundary | R2 | [ ] |
+| Processes personal or sensitive data in a new way | R2 | [ ] |
+| Data migration, destructive or irreversible operation | R2 | [ ] |
+| Breaking change to a public API, event or data contract | R2 | [ ] |
+| New technology, framework or significant dependency | R2 | [ ] |
+| Architectural or module/service boundary change | R2 | [ ] |
+| Production infrastructure or configuration change | R2 | [ ] |
+| Significant financial, legal or operational consequence on failure | R2 | [ ] |
+| Affects several components | R1 | [ ] |
+| Backward-compatible API, event or schema change | R1 | [ ] |
+| Minor new dependency | R1 | [ ] |
+| Significant user-visible behaviour change | R1 | [ ] |
+| Regression risk not fully covered by existing tests | R1 | [ ] |
+
+If no criterion applies, the work is R0 only if it is limited to one component, follows an existing pattern, is easily reversible and is covered by automated tests. An R0 request should use `templates/LIGHTWEIGHT-CHANGE.md` instead of this template.
+
+**Justification:**
+
+[Explain the selected tier.]
+
+## 12. Initial Assessment
 
 [Summarise the request, its complexity, uncertainties and recommended next steps.]
 
-## 12. Human Approval
+## 13. Human Approval
 
 | Field | Value |
 |---|---|

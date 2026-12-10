@@ -8,6 +8,7 @@ Each template defines the expected structure of an engineering artefact produced
 
 | Template | Lifecycle phase | Purpose |
 |---|---|---|
+| `LIGHTWEIGHT-CHANGE.md` | Intake to Planning (R0 only) | Replace Brief, Specification and Plan for low-risk work, with one approval for G1+G2+G4 |
 | `ENGINEERING-BRIEF.md` | Intake & Analysis | Capture and qualify an engineering request |
 | `ENGINEERING-SPECIFICATION.md` | Specification | Define requirements and acceptance criteria |
 | `DIAGNOSTIC-REPORT.md` | Intake & Analysis (Bug Fix) | Record reproduction, analysis and root cause of a defect |
@@ -18,6 +19,7 @@ Each template defines the expected structure of an engineering artefact produced
 | `VERIFICATION-REPORT.md` | Verification | Record verification activities and evidence |
 | `DELIVERY-RECORD.md` | Delivery | Document delivery readiness and final outcome |
 | `ESCALATION-REPORT.md` | Any phase | Stop execution and request a human decision |
+| `AGENTS.md` | Project adoption | Project instruction file for agents, copied once to the repository root (no front matter) |
 
 ## Usage
 
@@ -47,6 +49,28 @@ Use one of the following statuses:
 
 An agent must never set a document to `APPROVED` on behalf of the human owner.
 
+### Metadata (YAML front matter)
+
+Every template starts with a YAML front matter block. It is the machine-readable source of the artefact's metadata and is read by the automated checks in [`../tooling/`](../tooling/README.md).
+
+| Field | Required in | Description |
+|---|---|---|
+| `id` | All | Stable identifier (`CHG-`, `DIAG-`, `SPEC-`, `DESIGN-`, `ADR-`, `PLAN-`, `IMPL-`, `VERIFY-`, `DELIVERY-`, `ESC-`) |
+| `type` | All | Artefact type, fixed by the template |
+| `change` | All | Related change identifier (`CHG-xxx`) |
+| `title` | All | Short title |
+| `status` | All | Document status (see above; ADRs, escalations and implementation summaries have their own values) |
+| `version` | All | Artefact version; a material change after approval increments it and resets approval |
+| `owner` | All | Responsible human or role |
+| `created` | All | Creation date (`YYYY-MM-DD`) |
+| `work_type`, `risk_tier` | Brief, Lightweight Change Record | Classification confirmed at G1 |
+| `approved_gates` | Lightweight Change Record | Gates covered by the combined approval |
+| `verification_level`, `result` | Verification Report | Level applied and overall result |
+| `delivery_status` | Delivery Record | Delivery state |
+| `approved_by`, `approved_at` | Artefacts with a gate | Filled in **only by the human approver**, in the same commit that sets `status: APPROVED` |
+
+Write values on one line, without YAML lists or nested objects. Remove the inline comments (`# ...`) when filling in a template, or leave them: the checks ignore them.
+
 ## Naming conventions
 
 Use the following naming conventions for generated engineering artefacts:
@@ -68,6 +92,7 @@ For projects containing multiple engineering changes, use a dedicated directory 
 engineering/
 └── changes/
     └── CHG-001/
+        ├── change.md                 # R0 only: replaces brief, specification and plan
         ├── brief.md
         ├── diagnostic-report.md      # Bug Fix only
         ├── specification.md

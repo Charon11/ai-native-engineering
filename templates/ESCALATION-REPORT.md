@@ -1,16 +1,17 @@
+---
+id: ESC-000
+type: escalation-report
+change: CHG-000
+title: TODO
+status: OPEN  # OPEN | RESOLVED | WITHDRAWN
+version: 1.0
+owner: TODO
+created: TODO  # YYYY-MM-DD
+raised_by: TODO  # agent role / execution ID
+phase: TODO
+task: N/A
+---
 # Escalation Report
-
-## Document Information
-
-| Field | Value |
-|---|---|
-| ID | `ESC-[TODO]` |
-| Related Change | `CHG-[TODO]` |
-| Raised by | [Agent role / execution ID] |
-| Phase | [Lifecycle phase] |
-| Task | [TASK identifier or N/A] |
-| Created | [TODO] |
-| Status | OPEN / RESOLVED / WITHDRAWN |
 
 ## 1. Reason
 

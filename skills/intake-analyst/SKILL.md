@@ -246,6 +246,17 @@ Include:
 
 The Engineering Orchestrator remains responsible for confirming the final classification.
 
+### Step 9 — Recommend Risk Tier
+
+Recommend a risk tier (R0, R1 or R2) using the criteria of Methodology §4.5 and the checklist in the Engineering Brief template (§11).
+
+- Check every criterion; the highest matching tier wins.
+- When in doubt, recommend the higher tier.
+- Justify the tier with the criteria that apply.
+- For R0, produce a Lightweight Change Record (`templates/LIGHTWEIGHT-CHANGE.md`) instead of an Engineering Brief.
+
+The human confirms the tier at G1. Never lower a tier to save effort.
+
 ## 5. Engineering Brief Preparation
 
 Use:

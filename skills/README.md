@@ -23,6 +23,15 @@ Skills are model- and tool-agnostic. They rely on the methodology, phase contrac
 | Delivery Coordinator | `delivery-coordinator/SKILL.md` | Prepares delivery packages and coordinates delivery readiness | Draft |
 | Methodology Steward | `methodology-steward/SKILL.md` | Maintains and improves the engineering methodology | Draft |
 
+## Installation
+
+Each skill is a directory with a `SKILL.md` file (YAML front matter `name` and `description`, then instructions) and, where needed, a `references/` directory loaded on demand.
+
+- **Claude Code:** copy the skill directories to `.claude/skills/` in the project (or `~/.claude/skills/` for personal use).
+- **Other agent tools:** use their equivalent skill or instruction mechanism; the format is plain Markdown.
+
+Install only the stack references that match the project's stack. Skills refer to the methodology documents by repository path: keep those documents available to the agents (for example as a Git submodule or a copied `methodology/` directory).
+
 ## Authority and Precedence
 
 Skills describe how agents perform their assigned responsibilities. They do not override the methodology or its governance.

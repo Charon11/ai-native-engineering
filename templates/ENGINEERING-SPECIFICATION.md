@@ -1,15 +1,21 @@
+---
+id: SPEC-000
+type: specification
+change: CHG-000
+title: TODO
+status: DRAFT  # DRAFT | IN_REVIEW | APPROVED | REJECTED | SUPERSEDED
+version: 1.0
+owner: TODO
+created: TODO  # YYYY-MM-DD
+approved_by: ""  # set by the human approver only
+approved_at: ""  # YYYY-MM-DD, set by the human approver only
+---
 # Engineering Specification
 
-## Document Information
+## Related Artefacts
 
-| Field | Value |
+| Artefact | Reference |
 |---|---|
-| ID | `SPEC-[TODO]` |
-| Related Change | `CHG-[TODO]` |
-| Status | DRAFT |
-| Version | 1.0 |
-| Created | [TODO] |
-| Owner | [TODO] |
 | Engineering Brief | [Link] |
 
 ## 1. Context

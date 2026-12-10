@@ -1,6 +1,6 @@
 # AI-Native Engineering Methodology
 
-**Version:** 1.0  
+**Version:** 1.1  
 **Status:** Draft for adoption  
 **Scope:** Software Engineering  
 **Approach:** Human-in-the-loop  
@@ -416,8 +416,8 @@ For each implementation task:
 1. Load relevant context.
 2. Inspect existing implementation patterns.
 3. Confirm task scope.
-4. Implement the required change.
-5. Create or update automated tests.
+4. Write the acceptance tests for the task's acceptance criteria and confirm that they fail.
+5. Implement the required change until these tests pass, and add the other relevant tests.
 6. Execute relevant local checks.
 7. Analyze and resolve implementation failures.
 8. Report changes and evidence.
@@ -437,6 +437,7 @@ For each implementation task:
 - Unnecessary refactoring must be avoided.
 - New dependencies must be justified.
 - Changes to approved specifications or designs must be escalated.
+- Acceptance tests are written before the implementation and fail first, unless the reason they cannot is recorded.
 - Tests must not be weakened simply to make a build pass.
 - Existing unrelated modifications must be preserved.
 
@@ -491,6 +492,8 @@ Verification depth must be proportional to change complexity and risk.
 Verification should be performed independently from implementation whenever practical.
 
 The verification role must evaluate the actual changes and evidence rather than relying solely on the implementation agent's conclusions.
+
+It also designs challenge tests from the specification alone, without relying on the implementation's tests, at the depth required by the risk tier (Testing Standards §2.1.2).
 
 ### Output
 
@@ -579,7 +582,7 @@ AI agents must not independently authorize production deployment.
 
 # 4. Work Classification
 
-All engineering requests must be classified before execution.
+All engineering requests must be classified before execution, by work type (§4.1–4.4) and by risk tier (§4.5).
 
 ## 4.1 Feature
 
@@ -618,6 +621,66 @@ A cross-cutting technical evolution, migration, refactoring or architectural cha
 
 Large initiatives may be divided into independently deliverable engineering increments.
 
+## 4.5 Risk Tiers
+
+Work classification describes the **nature** of the work. The risk tier describes its **potential impact**. Both are recorded in the Engineering Brief and confirmed by the human at G1.
+
+The risk tier determines which approval gates, artefacts and verification level apply. This section is the single reference for lifecycle proportionality: other documents refer to it rather than defining their own rules.
+
+### Tier criteria
+
+Assign the **highest** tier whose criteria match. Any single criterion is sufficient.
+
+| Tier | Name | Criteria |
+|---|---|---|
+| **R2** | High | Changes authentication, authorisation or another security boundary · Processes personal or sensitive data in a new way · Requires a data migration, a destructive operation or an irreversible change · Breaks a public API, event or data contract · Introduces a new technology, framework or significant external dependency · Changes the architecture or module/service boundaries · Changes production infrastructure or configuration · Has significant financial, legal or operational consequences on failure |
+| **R1** | Standard | Not R2, and: affects several components · Changes an API, event or schema in a backward-compatible way · Adds a minor dependency · Changes user-visible behaviour significantly · Has a regression risk not fully covered by existing tests |
+| **R0** | Low | None of the above, and all of: limited to one component · follows an existing pattern · easily reversible · no contract, data or security impact · no new dependency · behaviour covered by existing or new automated tests |
+
+Rules:
+
+- When in doubt, choose the higher tier.
+- The human may raise the tier at any time. Lowering it requires a documented rationale approved by the human.
+- If new information changes the tier during execution, the agent escalates. Moving to a higher tier reopens the gates and artefacts the new tier requires.
+- A Technical Initiative is at least R1.
+
+### Gates per tier
+
+| Gate | R0 | R1 | R2 |
+|---|---|---|---|
+| G1 Brief | Single combined approval of the Lightweight Change Record (G1–G4) | Required (may be combined with G2 in one review) | Required |
+| G2 Specification | Combined | Required | Required |
+| G3 Design | Not required (rationale in the change record) | Required when a significant technical decision is made | Required, with ADRs |
+| G4 Plan | Combined | Required | Required |
+| G5 Code review + Verification | Required | Required | Required, plus a security reviewer when security-sensitive |
+| G6 Delivery | Combined with G5 when there is no deployment prerequisite | Required | Required, with a documented rollback plan |
+
+A **combined gate** is one explicit human approval that covers several gates. It must name every gate it covers (for example `G1+G2+G4`). Combining gates never removes the approval itself.
+
+### Artefacts per tier
+
+| Artefact | R0 | R1 | R2 |
+|---|---|---|---|
+| Lightweight Change Record | Required (replaces Brief, Specification and Plan) | — | — |
+| Engineering Brief | — | Required | Required |
+| Diagnostic Report (Bug Fix) | In the change record | Required | Required |
+| Engineering Specification | — | Required | Required |
+| Technical Design | — | When G3 applies | Required |
+| ADR | — | Per significant decision | Per significant decision |
+| Implementation Plan | — | Required | Required |
+| Implementation Summary | Optional (may be the pull request description) | Required | Required |
+| Verification Report | Required | Required | Required |
+| Delivery Record | — (G6 combined with G5) | Required | Required |
+
+### Verification per tier
+
+| | R0 | R1 | R2 |
+|---|---|---|---|
+| Minimum verification level | Basic | Standard | Extended |
+| Independence | Separate verification run with a fresh context | Separate agent instance | Separate agent instance, and the human reviews the evidence itself, not only the summary |
+
+Acceptance criteria are verified at every tier. No tier allows an acceptance criterion to be left without evidence.
+
 ---
 
 # 5. Human-in-the-Loop Governance
@@ -650,6 +713,8 @@ Human approval is required at:
 - Implementation Plan approval.
 - Implementation review and verification acceptance (G5).
 - Delivery authorization.
+
+The gates that apply, and which of them may be combined, depend on the risk tier (§4.5). A gate is never skipped silently: a gate that does not apply is recorded as not applicable, with the tier that justifies it.
 
 The human may delegate preparation and analysis, but not accountability.
 
@@ -711,6 +776,8 @@ Verification depth must be adapted to:
 - Potential consequences of failure.
 
 High-risk changes require stronger verification and more explicit human review.
+
+The minimum verification level and the required independence for each risk tier are defined in §4.5.
 
 ---
 
@@ -849,7 +916,7 @@ The following indicators are recommended:
 | Engineering lead time | Time from engineering intake to delivery |
 | Agent intervention rate | Unplanned human interventions during agent execution |
 
-Metrics must be collected consistently before targets are introduced.
+Metrics must be collected consistently before targets are introduced. `tooling/check_artefacts.py metrics` computes them from the artefacts' metadata, so that collection requires no extra reporting effort.
 
 Productivity must not be evaluated solely through code volume, token consumption or number of agent tasks.
 
@@ -881,7 +948,9 @@ Each project adopting the methodology must define:
 - Technical architecture.
 - Required verification levels.
 - Delivery constraints.
-- Agent operating instructions.
+- Agent operating instructions, in a project instruction file at the repository root (`templates/AGENTS.md`).
+- The adopted stack profile (`standards/stacks/`).
+- Approvers and automated checks (`tooling/`).
 - Project-specific exceptions.
 
 Project rules may strengthen controls but should not weaken core human accountability and verification principles without an explicit, documented decision.
@@ -894,10 +963,11 @@ The methodology should be adopted incrementally.
 
 ### Stage 1 — Foundation
 
-- Establish project instructions.
+- Establish project instructions (`AGENTS.md`).
 - Adopt standard engineering artifacts.
-- Define project quality standards.
-- Configure basic automated checks.
+- Define project quality standards and the stack profile.
+- Configure the automated artefact checks, `CODEOWNERS` and required reviews (`tooling/README.md`).
+- Configure the agent execution environment: sandbox, network allowlist, tool permissions (Security Standards §11.4).
 
 ### Stage 2 — Workflow Adoption
 
@@ -915,7 +985,7 @@ The methodology should be adopted incrementally.
 
 ### Stage 4 — Continuous Improvement
 
-- Collect quality and productivity metrics.
+- Collect quality and productivity metrics (`tooling/check_artefacts.py metrics`).
 - Analyze process friction.
 - Improve templates and workflows.
 - Version the methodology.

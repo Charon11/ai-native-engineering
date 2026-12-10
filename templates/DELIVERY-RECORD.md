@@ -1,15 +1,22 @@
+---
+id: DELIVERY-000
+type: delivery-record
+change: CHG-000
+title: TODO
+status: DRAFT  # DRAFT | IN_REVIEW | APPROVED | REJECTED | SUPERSEDED
+version: 1.0
+owner: TODO
+created: TODO  # YYYY-MM-DD
+delivery_status: PREPARED  # PREPARED | APPROVED_FOR_DELIVERY | DELIVERED
+approved_by: ""  # set by the human approver only
+approved_at: ""  # YYYY-MM-DD, set by the human approver only
+---
 # Delivery Record
 
-## Document Information
+## Related Artefacts
 
-| Field | Value |
+| Artefact | Reference |
 |---|---|
-| ID | `DELIVERY-[TODO]` |
-| Related Change | `CHG-[TODO]` |
-| Status | DRAFT |
-| Version | 1.0 |
-| Created | [TODO] |
-| Owner | [TODO] |
 | Verification Report | [Link] |
 
 ## 1. Delivery Summary

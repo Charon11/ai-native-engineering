@@ -1,14 +1,21 @@
+---
+id: ADR-000
+type: adr
+change: CHG-000
+title: TODO
+status: PROPOSED  # PROPOSED | ACCEPTED | REJECTED | DEPRECATED | SUPERSEDED (only a human sets ACCEPTED)
+version: 1.0
+owner: TODO
+created: TODO  # YYYY-MM-DD
+approved_by: ""  # set by the human approver only
+approved_at: ""  # YYYY-MM-DD, set by the human approver only
+---
 # ADR-[NNN] — [Decision Title]
 
-## Document Information
+## Related Artefacts
 
-| Field | Value |
+| Artefact | Reference |
 |---|---|
-| ID | `ADR-[NNN]` |
-| Related Change | `CHG-[TODO]` |
-| Status | PROPOSED / ACCEPTED / REJECTED / DEPRECATED / SUPERSEDED |
-| Version | 1.0 |
-| Created | [TODO] |
 | Author | [TODO] |
 | Decision Owner | [TODO] |
 | Technical Design | [Link] |

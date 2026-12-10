@@ -221,7 +221,9 @@ Production deployment remains subject to the organization's deployment and relea
 
 ## 5. Work Classification and Lifecycle Paths
 
-The orchestrator selects the lifecycle path according to the approved work classification.
+The orchestrator selects the lifecycle path according to the approved work classification and risk tier.
+
+The work type selects the workflow. The risk tier (R0, R1, R2) selects the gates, artefacts and verification level within that workflow, as defined in [Methodology §4.5 — Risk Tiers](../methodology/AI-NATIVE-ENGINEERING-METHODOLOGY.md#45-risk-tiers).
 
 ### 5.1 Feature
 
@@ -328,6 +330,8 @@ If an agent cannot proceed because of missing permissions, unavailable dependenc
 | G4 | Implementation Plan | Tasks, dependencies, and verification approach |
 | G5 | Implementation review and Verification | Code changes (pull request), Verification Report and evidence |
 | G6 | Delivery | Delivery readiness and Delivery Record |
+
+Which gates apply, and which may be combined into one approval, depends on the risk tier (Methodology §4.5). At R0, G1, G2 and G4 are approved together on the Lightweight Change Record, and G6 may be combined with G5.
 
 Approval must be explicit and attributable to a human owner.
 

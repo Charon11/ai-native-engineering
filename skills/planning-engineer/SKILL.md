@@ -185,6 +185,8 @@ Do not recommend parallel execution merely to reduce elapsed time when it increa
 
 ### 4.6 Define Implementation Slices
 
+The first task of the plan writes the acceptance tests for the criteria in scope, failing before implementation (Testing Standards §2.1.1). Each later task names the acceptance criteria it makes pass.
+
 When appropriate, organize tasks into incremental implementation slices.
 
 A slice should deliver a coherent and testable part of the approved scope.

@@ -24,6 +24,8 @@ A Bug Fix workflow can start when:
 
 A complete root-cause analysis is not required to start.
 
+**Risk tier.** The risk tier (R0, R1, R2) is proposed in the Engineering Brief and confirmed at G1. It determines which gates, artefacts and verification level apply in this workflow ([Methodology §4.5](../methodology/AI-NATIVE-ENGINEERING-METHODOLOGY.md#45-risk-tiers)). A Bug Fix may be at any tier. A defect affecting security, data integrity or a public contract is R2, however small the correction.
+
 ## 3. Workflow
 
 ### Step 1 — Intake and Qualification

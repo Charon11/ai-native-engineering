@@ -205,6 +205,16 @@ Expected characteristics:
 - Reclassify when new information materially changes the scope.
 - Record reclassification and its rationale.
 
+### Risk Tier
+
+Every request also receives a risk tier (R0, R1, R2), proposed by the Intake Analyst and confirmed at G1. Apply the gates, artefacts, verification level and verification independence defined for that tier in Methodology §4.5:
+
+- **R0:** Lightweight Change Record approved once for G1+G2+G4; Basic verification in a fresh context; G6 may be combined with G5.
+- **R1:** Brief, Specification, Plan (Design when a significant decision is made); Standard verification by a separate agent instance.
+- **R2:** All artefacts and gates, ADRs, Extended verification by a separate agent instance, rollback plan.
+
+If new information raises the tier, stop and escalate: the higher tier reopens the gates and artefacts it requires. Never lower a tier without a documented human decision.
+
 ## 5. Lifecycle Orchestration
 
 Follow the lifecycle defined in:
@@ -426,7 +436,9 @@ Enforce the following gates:
 - Record approval decisions where the project supports it.
 - Reopen approval when a material change invalidates a previous decision.
 
-A human may explicitly authorize several consecutive phases in a single interaction when the methodology and risk level permit it.
+A human may explicitly authorize several consecutive phases in a single interaction when the risk tier permits it (Methodology §4.5). Such a combined approval must name every gate it covers (for example `G1+G2+G4`).
+
+Before moving to a phase, check the upstream artefacts' `status` and `approved_by` fields, or run `tooling/check_artefacts.py check` when available. Never fill in `approved_by` or set an approved status yourself.
 
 This does not remove mandatory approval requirements.
 
