@@ -1,0 +1,48 @@
+# Copy to .github/workflows/engineering-checks.yml in a project adopting the
+# methodology, and copy tooling/check_artefacts.py to tools/check_artefacts.py.
+name: Engineering artefact checks
+
+on:
+  pull_request:
+  pull_request_review:
+    types: [submitted, dismissed]
+
+permissions:
+  contents: read
+  pull-requests: read
+
+jobs:
+  artefacts:
+    name: Artefacts, gates and traceability
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Check artefacts
+        run: python3 tools/check_artefacts.py check
+
+  approvals:
+    name: Approvals match pull request reviewers
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: List approving reviewers
+        id: reviewers
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          logins=$(gh api "repos/${{ github.repository }}/pulls/${{ github.event.pull_request.number }}/reviews" \
+            --jq '[.[] | select(.state == "APPROVED") | .user.login] | unique | join(",")')
+          echo "logins=$logins" >> "$GITHUB_OUTPUT"
+      - name: Check approvals
+        run: |
+          python3 tools/check_artefacts.py approvals \
+            --base "origin/${{ github.event.pull_request.base.ref }}" \
+            --reviewers "${{ steps.reviewers.outputs.logins }}"

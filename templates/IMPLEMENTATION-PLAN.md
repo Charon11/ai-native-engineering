@@ -1,15 +1,21 @@
+---
+id: PLAN-000
+type: implementation-plan
+change: CHG-000
+title: TODO
+status: DRAFT  # DRAFT | IN_REVIEW | APPROVED | REJECTED | SUPERSEDED
+version: 1.0
+owner: TODO
+created: TODO  # YYYY-MM-DD
+approved_by: ""  # set by the human approver only
+approved_at: ""  # YYYY-MM-DD, set by the human approver only
+---
 # Implementation Plan
 
-## Document Information
+## Related Artefacts
 
-| Field | Value |
+| Artefact | Reference |
 |---|---|
-| ID | `PLAN-[TODO]` |
-| Related Change | `CHG-[TODO]` |
-| Status | DRAFT |
-| Version | 1.0 |
-| Created | [TODO] |
-| Owner | [TODO] |
 | Specification | [Link] |
 | Technical Design | [Link] |
 

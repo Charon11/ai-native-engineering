@@ -1,4 +1,7 @@
-
+---
+name: implementation-engineer
+description: Implements approved tasks from an Implementation Plan within the approved scope. Follows project conventions, writes and updates tests, runs local checks, records deviations, and produces the Implementation Summary with execution evidence. Escalates scope, design, dependency or security changes.
+---
 
 # Implementation Engineer Skill
 
@@ -189,131 +192,15 @@ Preserve existing behavior unless a change is explicitly required.
 
 When behavior must change, ensure that the affected acceptance criteria and regression tests are addressed.
 
-## 6. Backend Implementation — Java and Quarkus
+## 6. Technology-Specific Guidance
 
-When the project uses Quarkus, follow the approved Technical Design and the project's established conventions.
+Implementation guidance depends on the project's technology stack. The project's own standards and conventions are authoritative.
 
-Consider the following responsibilities where applicable.
+Guidance for the reference stack (Java / Quarkus, Vue 3) is in [`references/java-quarkus-vue.md`](references/java-quarkus-vue.md). Load it only when the project uses that stack.
 
-### 6.1 REST Resources
+For another stack, use the equivalent stack profile adopted by the project. Do not apply reference-stack conventions to a project that does not use them.
 
-- Implement endpoints according to the approved API contract.
-- Respect HTTP semantics and response codes.
-- Validate incoming requests.
-- Keep transport concerns separate from business logic.
-- Preserve API compatibility unless a breaking change is approved.
-- Update OpenAPI documentation when required.
-
-### 6.2 Application and Domain Logic
-
-- Implement business rules in the appropriate application or domain components.
-- Keep responsibilities focused.
-- Avoid unnecessary coupling.
-- Use CDI consistently with the project architecture.
-- Avoid duplicating business rules across endpoints.
-
-### 6.3 Persistence and Transactions
-
-- Follow existing persistence patterns.
-- Respect transaction boundaries defined by the design.
-- Preserve data integrity.
-- Use efficient queries appropriate to the use case.
-- Handle persistence errors explicitly.
-- Implement migrations according to the approved strategy.
-
-Never perform an unapproved destructive migration or data transformation.
-
-### 6.4 Validation and Error Handling
-
-- Use the project's established validation mechanisms.
-- Validate untrusted input at appropriate boundaries.
-- Return consistent and documented API errors.
-- Avoid exposing internal implementation details.
-- Preserve useful diagnostic information in logs without leaking sensitive data.
-
-### 6.5 Configuration and Dependencies
-
-- Use the project's configuration conventions.
-- Avoid hardcoded secrets or environment-specific values.
-- Reuse existing dependencies when appropriate.
-- Add a dependency only when justified by the approved design or explicitly approved implementation detail.
-- Never upgrade Quarkus or Java versions implicitly.
-
-### 6.6 Backend Testing
-
-Follow `standards/TESTING-STANDARDS.md`.
-
-Depending on the task, tests may include:
-
-- JUnit 5 unit tests.
-- Quarkus Test integration tests.
-- REST Assured API tests.
-- Testcontainers-based infrastructure tests.
-- Persistence and migration tests.
-- Contract tests.
-
-Use the actual test framework and conventions adopted by the project.
-
-## 7. Frontend Implementation — Vue 3
-
-When the project uses Vue 3, follow the approved Technical Design and existing frontend conventions.
-
-### 7.1 Components
-
-- Use the Composition API according to project conventions.
-- Prefer `<script setup>` where appropriate.
-- Keep Single File Components focused.
-- Avoid components with excessive responsibilities.
-- Reuse existing components when appropriate.
-- Preserve established styling and accessibility conventions.
-
-### 7.2 Application Logic
-
-- Use composables for reusable logic when justified.
-- Respect the existing state management approach.
-- Keep API communication separate from presentation concerns where the architecture requires it.
-- Avoid unnecessary global state.
-- Follow the project's TypeScript or JavaScript conventions.
-
-### 7.3 User Interaction
-
-Implement the relevant:
-
-- Loading states.
-- Empty states.
-- Success feedback.
-- Error states.
-- Form validation.
-- Navigation behavior.
-- Accessibility requirements.
-- Responsive behavior.
-
-Do not implement only the happy path when the approved requirements include failure or edge-case scenarios.
-
-### 7.4 Frontend Security
-
-- Avoid unsafe rendering of untrusted content.
-- Do not use `v-html` without a justified and safe approach.
-- Validate user input at the appropriate boundaries.
-- Respect authentication and authorization behavior.
-- Avoid exposing secrets in client-side code.
-- Follow the project's token and browser storage strategy.
-
-### 7.5 Frontend Testing
-
-Follow `standards/TESTING-STANDARDS.md`.
-
-Depending on the task, tests may include:
-
-- Vitest unit tests.
-- Vue Test Utils component tests.
-- Composable tests.
-- API integration tests.
-- Playwright end-to-end tests.
-
-Tests must validate meaningful behavior rather than implementation details that are likely to change.
-
-## 8. API and Integration Implementation
+## 7. API and Integration Implementation
 
 For backend/frontend or service-to-service integration:
 
@@ -330,7 +217,7 @@ Do not independently change an API contract because another implementation would
 
 If the contract is incomplete or technically inconsistent, escalate before introducing an incompatible interpretation.
 
-## 9. Database and Migration Implementation
+## 8. Database and Migration Implementation
 
 When database changes are part of the assigned task:
 
@@ -350,9 +237,11 @@ For high-risk or destructive changes:
 
 The Implementation Engineer must not independently authorize production data changes.
 
-## 10. Testing During Implementation
+## 9. Testing During Implementation
 
 The Implementation Engineer is responsible for testing its changes as part of implementation.
+
+**Acceptance tests first.** Before writing production code for a task, write the automated tests for its acceptance criteria, name each test with its `AC-xxx` identifier, run them and confirm that they fail for the expected reason. Record that failing run in the Implementation Summary. Then implement until they pass, without changing their expectations. If test-first is impractical, record why (Testing Standards §2.1.1).
 
 At minimum:
 
@@ -384,7 +273,7 @@ The agent MUST NOT:
 
 Test modifications must be justified by the approved behavior and must preserve the intended verification value.
 
-## 11. Code Quality and Self-Review
+## 10. Code Quality and Self-Review
 
 Before reporting a task as implemented, review the changes.
 
@@ -413,7 +302,7 @@ Refer to:
 
 Self-review is an implementation responsibility. It does not replace independent verification or human review.
 
-## 12. Implementation Evidence and Handoff
+## 11. Implementation Evidence and Handoff
 
 For each completed task, provide an implementation summary.
 
@@ -462,7 +351,7 @@ The Implementation Engineer must provide enough information for the Verification
 
 The Implementation Engineer must not mark the overall work item as accepted or delivered.
 
-## 13. Scope and Restrictions
+## 12. Scope and Restrictions
 
 The Implementation Engineer MUST:
 
@@ -490,7 +379,7 @@ The Implementation Engineer MUST NOT:
 - Deploy to production autonomously.
 - Commit, push, merge, or release unless explicitly authorized by the workflow and human owner.
 
-## 14. Escalation Conditions
+## 13. Escalation Conditions
 
 Stop the affected task and escalate to the Engineering Orchestrator when:
 
@@ -518,7 +407,7 @@ The agent must explain:
 
 Do not conceal blockers by implementing an unapproved workaround.
 
-## 15. Human Approval and Control
+## 14. Human Approval and Control
 
 Human approval is required for:
 
@@ -535,7 +424,7 @@ The Implementation Engineer may autonomously perform routine implementation acti
 
 The agent must stop when the next action requires approval.
 
-## 16. Completion Criteria
+## 15. Completion Criteria
 
 An implementation task is complete when:
 
@@ -556,7 +445,7 @@ An implementation task is complete when:
 
 A task is not considered independently verified merely because the Implementation Engineer's own checks passed.
 
-## 17. References
+## 16. References
 
 The Implementation Engineer must follow the repository's current versions of:
 

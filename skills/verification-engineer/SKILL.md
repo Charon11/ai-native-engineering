@@ -1,4 +1,7 @@
-
+---
+name: verification-engineer
+description: Independently verifies an implementation against the approved specification and acceptance criteria. Executes tests and quality checks, inspects the actual code and evidence, records findings and limitations, and produces the Verification Report for human review (gate G5). Never reports unexecuted checks as passed.
+---
 
 # Verification Engineer Skill
 
@@ -85,7 +88,9 @@ It must independently inspect relevant code, tests, configuration, and execution
 
 The Implementation Engineer's report is useful context, not proof of acceptance.
 
-Where practical, use a different agent or execution context from the Implementation Engineer to reduce confirmation bias.
+Use a different execution context from the Implementation Engineer, as required by the risk tier (Methodology §4.5): a fresh context at R0, a separate agent instance at R1 and R2.
+
+**Challenge tests.** Before reading the implementation's tests, design test cases from the specification alone: boundaries, error paths, edge cases and misuse. Their required depth depends on the risk tier (Testing Standards §2.1.2). Report any defect they reveal as a finding; do not fix the implementation yourself.
 
 ### 4.2 Requirements-Based Verification
 
@@ -245,7 +250,7 @@ Use OpenAPI validation or contract tests where appropriate.
 
 ### 7.4 Frontend Verification
 
-For Vue 3 applications, verify relevant:
+For frontend applications, verify relevant:
 
 - Component behavior.
 - Composable behavior.
@@ -261,7 +266,7 @@ For Vue 3 applications, verify relevant:
 
 Use end-to-end tests for critical user journeys and cross-component behavior.
 
-For Vue 3 applications, Playwright may be used when adopted by the project.
+Use the end-to-end tooling adopted by the project.
 
 Verify:
 
@@ -287,58 +292,15 @@ Verify:
 
 Regression scope should be proportional to the change's impact.
 
-## 8. Backend Verification — Java and Quarkus
+## 8. Technology-Specific Guidance
 
-When the project uses Quarkus, verify applicable areas such as:
+Verification guidance for backend and frontend code depends on the project's technology stack. The project's own standards and conventions are authoritative.
 
-- REST endpoint behavior.
-- Request validation.
-- Business rules.
-- CDI component integration.
-- Transaction behavior.
-- Persistence and data integrity.
-- API error responses.
-- Authentication and authorization.
-- Configuration.
-- Asynchronous or messaging behavior.
-- Health and observability endpoints.
+Guidance for the reference stack (Java / Quarkus, Vue 3) is in [`references/java-quarkus-vue.md`](references/java-quarkus-vue.md). Load it only when the project uses that stack.
 
-Use the testing conventions adopted by the project, potentially including:
+For another stack, use the equivalent stack profile adopted by the project. Do not apply reference-stack conventions to a project that does not use them.
 
-- JUnit 5.
-- Quarkus Test.
-- REST Assured.
-- Testcontainers.
-- Project-adopted assertion and mocking libraries.
-
-A successful compilation does not prove that runtime behavior is correct.
-
-A passing unit test suite does not prove that persistence, API integration, or external dependencies behave correctly.
-
-## 9. Frontend Verification — Vue 3
-
-When the project uses Vue 3, verify applicable areas such as:
-
-- Component rendering and interaction.
-- Composition API behavior.
-- Form validation.
-- State management.
-- Routing.
-- API integration.
-- Error and loading states.
-- Accessibility.
-- Security-sensitive rendering.
-- Responsive behavior.
-
-Use the project's adopted testing tools, potentially including:
-
-- Vitest.
-- Vue Test Utils.
-- Playwright.
-
-Verify both expected and unexpected user interactions where relevant.
-
-## 10. Security Verification
+## 9. Security Verification
 
 Apply `standards/SECURITY-STANDARDS.md`.
 
@@ -366,7 +328,7 @@ Security findings must be classified according to impact and urgency.
 
 Do not attempt destructive security testing, production exploitation, or unauthorized access.
 
-## 11. Data and Migration Verification
+## 10. Data and Migration Verification
 
 When database changes are involved, verify:
 
@@ -385,7 +347,7 @@ Do not execute destructive verification against production data.
 
 If a migration cannot be tested safely, record the limitation and block acceptance when the unverified risk is material.
 
-## 12. Non-Functional Verification
+## 11. Non-Functional Verification
 
 Evaluate non-functional requirements when applicable.
 
@@ -407,7 +369,7 @@ Do not invent thresholds after implementation to make results appear acceptable.
 
 If a required non-functional target is missing, raise the issue rather than creating an arbitrary pass criterion.
 
-## 13. Test Quality Assessment
+## 12. Test Quality Assessment
 
 The Verification Engineer must evaluate whether tests provide meaningful evidence.
 
@@ -433,7 +395,7 @@ Pay particular attention to:
 
 A passing test suite is not sufficient when its assertions do not meaningfully verify the expected behavior.
 
-## 14. Defect Classification
+## 13. Defect Classification
 
 When a verification activity fails, classify the finding.
 
@@ -460,7 +422,7 @@ For each finding, document:
 
 Severity classification must be justified by impact, not by the number of failed tests.
 
-## 15. Verification Report
+## 14. Verification Report
 
 Use `templates/VERIFICATION-REPORT.md` as the primary document structure.
 
@@ -488,7 +450,7 @@ The report should contain:
 
 The report must clearly identify which conclusions are based on execution, inspection, or unverified information.
 
-## 16. Verification Conclusion
+## 15. Verification Conclusion
 
 Use one of the following overall conclusions:
 
@@ -503,7 +465,7 @@ The Verification Engineer provides a recommendation to the Engineering Orchestra
 
 The conclusion does not constitute final delivery approval.
 
-## 17. Rework and Re-Verification
+## 16. Rework and Re-Verification
 
 When verification identifies a defect:
 
@@ -523,7 +485,7 @@ Do not mark a previous failure as resolved solely because the Implementation Eng
 
 Re-verification requires new evidence.
 
-## 18. Scope and Restrictions
+## 17. Scope and Restrictions
 
 The Verification Engineer MUST:
 
@@ -553,7 +515,7 @@ The Verification Engineer MUST NOT:
 
 The agent may create or update verification documents and execute authorized tests and checks.
 
-## 19. Escalation Conditions
+## 18. Escalation Conditions
 
 Stop and escalate to the Engineering Orchestrator and human owner when:
 
@@ -572,7 +534,7 @@ Stop and escalate to the Engineering Orchestrator and human owner when:
 
 The agent must explain what is blocked, why it matters, and which decision or resource is required.
 
-## 20. Human Approval
+## 19. Human Approval
 
 Human review is required for:
 
@@ -587,7 +549,7 @@ The Verification Engineer may recommend that work proceed, but it does not own f
 
 No failed mandatory criterion may be silently waived by the agent.
 
-## 21. Completion Criteria
+## 20. Completion Criteria
 
 Verification is complete when:
 
@@ -608,7 +570,7 @@ Verification is complete when:
 
 Verification completion does not automatically mean the work item is accepted or ready for delivery.
 
-## 22. References
+## 21. References
 
 The Verification Engineer must follow the repository's current versions of:
 

@@ -24,6 +24,8 @@ A Feature workflow can start when:
 
 The request does not need to contain a complete technical solution. Defining that solution is part of the workflow.
 
+**Risk tier.** The risk tier (R0, R1, R2) is proposed in the Engineering Brief and confirmed at G1. It determines which gates, artefacts and verification level apply in this workflow ([Methodology §4.5](../methodology/AI-NATIVE-ENGINEERING-METHODOLOGY.md#45-risk-tiers)). A Feature is normally R1 or R2. A very small, isolated Feature may be R0 when it matches every R0 criterion.
+
 ## 3. Workflow
 
 ### Step 1 — Intake and Analysis
@@ -95,6 +97,8 @@ The Implementation Engineer:
 
 Implementation should favor independently verifiable increments.
 
+**Approval:** No separate gate. The code changes are reviewed by the human at G5, together with the Verification Report.
+
 ### Step 6 — Verification
 
 The Verification Engineer:
@@ -105,7 +109,7 @@ The Verification Engineer:
 - Reviews relevant quality and security checks.
 - Records evidence and outstanding limitations.
 
-**Approval:** G5 — Verification Report.
+**Approval:** G5 — Code review and Verification Report.
 
 ### Step 7 — Delivery
 
@@ -175,6 +179,9 @@ The Feature workflow is complete when:
 ## 8. Related Documents
 
 - `ENGINEERING-LIFECYCLE.md`
+- `CHANGE-WORKFLOW.md`
+- `BUG-FIX-WORKFLOW.md`
+- `TECHNICAL-INITIATIVE-WORKFLOW.md`
 - `../contracts/PHASE-CONTRACTS.md`
 - `../operating-model/AGENT-OPERATING-MODEL.md`
 - `../templates/ENGINEERING-BRIEF.md`

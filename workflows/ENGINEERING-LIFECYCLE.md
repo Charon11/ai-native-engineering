@@ -48,16 +48,20 @@ flowchart TD
     J --> K[Verification]
     K --> L{Verification passed?}
     L -->|No| M[Rework / Escalation]
-    M --> J
-    L -->|Yes| N{Human approval G5}
+    L -->|Yes| N{Human approval G5<br/>code review + Verification Report}
     N -->|Approved| O[Delivery Preparation]
-    N -->|Changes required| J
+    N -->|Changes required| M
+    M -->|Implementation defect| J
+    M -->|Planning issue| H
+    M -->|Design issue| F
+    M -->|Specification gap| D
+    M -->|Scope or intent issue| B
     O --> P{Delivery approval G6}
     P -->|Approved| Q[Delivery Record]
     P -->|Rejected| O
 ```
 
-The diagram represents the full Feature lifecycle. Other work classifications may use a reduced path as described in Section 5.
+The diagram represents the full Feature lifecycle. Rework is routed to the phase where the issue originates (see Section 6.3); returning to an earlier phase requires the corresponding gate to be passed again. Other work classifications may use a reduced path as described in Section 5.
 
 ## 4. Workflow Execution
 
@@ -65,7 +69,7 @@ The diagram represents the full Feature lifecycle. Other work classifications ma
 
 **Objective:** Establish a clear understanding of the requested engineering work.
 
-The Workflow Orchestrator receives the request and assigns an identifier.
+The Engineering Orchestrator receives the request and assigns an identifier.
 
 The Intake Analyst:
 
@@ -190,7 +194,9 @@ The agent must never report a successful test or check without execution evidenc
 
 **Output:** Verification Report.
 
-**Gate G5:** Human review and approval of the verification results.
+**Gate G5:** Human review of the code changes (typically the pull request) and approval of the verification results.
+
+There is no separate gate between Implementation and Verification: the human reviews the code once, at G5, with the verification evidence available.
 
 If verification fails, the workflow enters the rework process.
 
@@ -215,7 +221,9 @@ Production deployment remains subject to the organization's deployment and relea
 
 ## 5. Work Classification and Lifecycle Paths
 
-The orchestrator selects the lifecycle path according to the approved work classification.
+The orchestrator selects the lifecycle path according to the approved work classification and risk tier.
+
+The work type selects the workflow. The risk tier (R0, R1, R2) selects the gates, artefacts and verification level within that workflow, as defined in [Methodology §4.5 — Risk Tiers](../methodology/AI-NATIVE-ENGINEERING-METHODOLOGY.md#45-risk-tiers).
 
 ### 5.1 Feature
 
@@ -320,8 +328,10 @@ If an agent cannot proceed because of missing permissions, unavailable dependenc
 | G2 | Specification | Requirements and acceptance criteria |
 | G3 | Technical Design | Design and significant technical decisions |
 | G4 | Implementation Plan | Tasks, dependencies, and verification approach |
-| G5 | Verification | Verification Report and evidence |
+| G5 | Implementation review and Verification | Code changes (pull request), Verification Report and evidence |
 | G6 | Delivery | Delivery readiness and Delivery Record |
+
+Which gates apply, and which may be combined into one approval, depends on the risk tier (Methodology §4.5). At R0, G1, G2 and G4 are approved together on the Lightweight Change Record, and G6 may be combined with G5.
 
 Approval must be explicit and attributable to a human owner.
 

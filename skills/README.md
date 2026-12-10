@@ -23,22 +23,20 @@ Skills are model- and tool-agnostic. They rely on the methodology, phase contrac
 | Delivery Coordinator | `delivery-coordinator/SKILL.md` | Prepares delivery packages and coordinates delivery readiness | Draft |
 | Methodology Steward | `methodology-steward/SKILL.md` | Maintains and improves the engineering methodology | Draft |
 
+## Installation
+
+Each skill is a directory with a `SKILL.md` file (YAML front matter `name` and `description`, then instructions) and, where needed, a `references/` directory loaded on demand.
+
+- **Claude Code:** copy the skill directories to `.claude/skills/` in the project (or `~/.claude/skills/` for personal use).
+- **Other agent tools:** use their equivalent skill or instruction mechanism; the format is plain Markdown.
+
+Install only the stack references that match the project's stack. Skills refer to the methodology documents by repository path: keep those documents available to the agents (for example as a Git submodule or a copied `methodology/` directory).
+
 ## Authority and Precedence
 
 Skills describe how agents perform their assigned responsibilities. They do not override the methodology or its governance.
 
-When instructions conflict, apply this precedence:
-
-1. Human-approved project-specific decisions and constraints.
-2. AI-Native Engineering Methodology.
-3. Phase Contracts.
-4. Agent Operating Model.
-5. Applicable Engineering Standards.
-6. Workflows.
-7. Templates.
-8. Individual Agent Skills.
-
-Applicable security, compliance, and organizational policies must always be respected.
+When instructions conflict, apply the precedence defined in [Agent Operating Model, §6.2](../operating-model/AGENT-OPERATING-MODEL.md#62-context-priority). Skills come last among methodology documents.
 
 An agent must escalate conflicting instructions rather than silently choosing one.
 
@@ -75,12 +73,9 @@ Combining execution roles must not eliminate required independent verification o
 
 ## Technology Context
 
-The current reference implementation stack is:
+Skills are technology-independent. Stack-specific guidance is kept in each skill's `references/` directory and loaded only when the project uses that stack.
 
-- Backend: Java and Quarkus.
-- Frontend: Vue 3.
-- Frontend language: TypeScript recommended by default.
-- API contracts: REST and OpenAPI where applicable.
+The reference stack profile is Java / Quarkus with Vue 3 (`references/java-quarkus-vue.md`, and [`standards/stacks/java-quarkus-vue/`](../standards/stacks/java-quarkus-vue/README.md)).
 
 Skills must follow the actual project's technology choices and standards. They must not impose additional frameworks, infrastructure, or tooling without project approval.
 

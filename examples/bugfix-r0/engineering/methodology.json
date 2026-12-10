@@ -1,0 +1,5 @@
+{
+  "engineering_dir": "engineering",
+  "test_globs": ["src/test/*"],
+  "approvers": ["a.martin", "l.bernard"]
+}

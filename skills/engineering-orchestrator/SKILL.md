@@ -59,17 +59,22 @@ Load standards according to the scope of the work:
 - `standards/TESTING-STANDARDS.md`
 - `standards/SECURITY-STANDARDS.md`
 - `standards/DOCUMENTATION-STANDARDS.md`
+- The stack profile adopted by the project (reference: `standards/stacks/java-quarkus-vue/`)
 
 ### Templates
 
 Use the relevant templates:
 
 - `templates/ENGINEERING-BRIEF.md`
+- `templates/DIAGNOSTIC-REPORT.md` (Bug Fix)
 - `templates/ENGINEERING-SPECIFICATION.md`
 - `templates/TECHNICAL-DESIGN.md`
+- `templates/ADR.md`
 - `templates/IMPLEMENTATION-PLAN.md`
+- `templates/IMPLEMENTATION-SUMMARY.md`
 - `templates/VERIFICATION-REPORT.md`
 - `templates/DELIVERY-RECORD.md`
+- `templates/ESCALATION-REPORT.md`
 
 Do not assume that previous conversations are authoritative.
 
@@ -120,7 +125,7 @@ Before proposing changes:
 - Review relevant configuration.
 - Identify dependencies and integration boundaries.
 
-The current reference stack is Java / Quarkus and Vue 3, but the actual project configuration is authoritative.
+The methodology provides a reference stack profile (Java / Quarkus, Vue 3), but the actual project configuration and its adopted stack profile are authoritative.
 
 Never assume that a project uses a particular library, version, database, authentication mechanism, or deployment platform without evidence.
 
@@ -199,6 +204,16 @@ Expected characteristics:
 - Do not use Technical Initiative merely because a task is technically difficult.
 - Reclassify when new information materially changes the scope.
 - Record reclassification and its rationale.
+
+### Risk Tier
+
+Every request also receives a risk tier (R0, R1, R2), proposed by the Intake Analyst and confirmed at G1. Apply the gates, artefacts, verification level and verification independence defined for that tier in Methodology §4.5:
+
+- **R0:** Lightweight Change Record approved once for G1+G2+G4; Basic verification in a fresh context; G6 may be combined with G5.
+- **R1:** Brief, Specification, Plan (Design when a significant decision is made); Standard verification by a separate agent instance.
+- **R2:** All artefacts and gates, ADRs, Extended verification by a separate agent instance, rollback plan.
+
+If new information raises the tier, stop and escalate: the higher tier reopens the gates and artefacts it requires. Never lower a tier without a documented human decision.
 
 ## 5. Lifecycle Orchestration
 
@@ -409,7 +424,7 @@ Enforce the following gates:
 | G2 | Engineering Specification |
 | G3 | Significant Technical Design |
 | G4 | Implementation Plan |
-| G5 | Verification Results |
+| G5 | Implementation review and Verification Results |
 | G6 | Delivery |
 
 ### Approval Rules
@@ -421,7 +436,9 @@ Enforce the following gates:
 - Record approval decisions where the project supports it.
 - Reopen approval when a material change invalidates a previous decision.
 
-A human may explicitly authorize several consecutive phases in a single interaction when the methodology and risk level permit it.
+A human may explicitly authorize several consecutive phases in a single interaction when the risk tier permits it (Methodology §4.5). Such a combined approval must name every gate it covers (for example `G1+G2+G4`).
+
+Before moving to a phase, check the upstream artefacts' `status` and `approved_by` fields, or run `tooling/check_artefacts.py check` when available. Never fill in `approved_by` or set an approved status yourself.
 
 This does not remove mandatory approval requirements.
 

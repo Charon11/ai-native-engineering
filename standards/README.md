@@ -8,40 +8,22 @@ These standards define concrete quality expectations for implementation, verific
 
 | Document | Scope | Status |
 |---|---|---|
-| [Code Quality Standards](CODE-QUALITY-STANDARDS.md) | Java, Quarkus, Vue 3, architecture and maintainability | Draft |
+| [Code Quality Standards](CODE-QUALITY-STANDARDS.md) | Architecture, maintainability and code conventions | Draft |
 | [Testing Standards](TESTING-STANDARDS.md) | Testing strategy, test levels, coverage and verification | Draft |
 | [Security Standards](SECURITY-STANDARDS.md) | Application security, dependencies, secrets and vulnerabilities | Draft |
 | [Documentation Standards](DOCUMENTATION-STANDARDS.md) | Code, API, architecture and operational documentation | Draft |
 
-## Technology Stack
+## Stack Profiles
 
-The current reference stack is:
+The standards in this directory are technology-independent.
 
-| Area | Technology |
-|---|---|
-| Backend | Java / Quarkus |
-| Frontend | Vue 3 |
-| Frontend language | TypeScript recommended |
-| Backend API | REST / OpenAPI where applicable |
-| Dependency injection | CDI |
-| Validation | Jakarta Bean Validation |
+Technology-specific conventions are grouped in stack profiles under `stacks/`. A project adopts one profile, or defines its own, as part of methodology adoption.
 
-Exact versions and additional technology choices are defined by the application project.
+| Profile | Stack | Status |
+|---|---|---|
+| [`stacks/java-quarkus-vue/`](stacks/java-quarkus-vue/README.md) | Java / Quarkus backend, Vue 3 frontend (reference stack) | Draft |
 
-## Testing Tooling
-
-| Scope | Recommended tooling |
-|---|---|
-| Backend unit tests | JUnit 5 |
-| Backend assertions | AssertJ, where adopted |
-| Backend mocking | Mockito, where justified |
-| Quarkus integration tests | Quarkus Test |
-| REST API tests | REST Assured |
-| Infrastructure dependencies | Testcontainers, where appropriate |
-| Frontend unit and component tests | Vitest |
-| Vue component testing | Vue Test Utils |
-| End-to-end tests | Playwright |
-| API contract | OpenAPI, where applicable |
+A stack profile extends the generic standards. It may add stricter rules but must not weaken them.
 
 ## Security Practices
 
@@ -68,7 +50,7 @@ Relevant practices include:
 - Architecture documentation and diagrams.
 - Architecture Decision Records (ADRs).
 - OpenAPI contracts.
-- JavaDoc and Vue component documentation where useful.
+- Code-level and component documentation where useful.
 - Configuration and operational documentation.
 - Documentation verification.
 

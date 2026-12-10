@@ -1,4 +1,7 @@
-
+---
+name: planning-engineer
+description: Transforms an approved Engineering Specification and Technical Design into a structured Implementation Plan. Decomposes work into small, traceable and verifiable tasks with dependencies, execution order, testing activities and risks, for human approval (gate G4).
+---
 
 # Planning Engineer Skill
 
@@ -182,6 +185,8 @@ Do not recommend parallel execution merely to reduce elapsed time when it increa
 
 ### 4.6 Define Implementation Slices
 
+The first task of the plan writes the acceptance tests for the criteria in scope, failing before implementation (Testing Standards §2.1.1). Each later task names the acceptance criteria it makes pass.
+
 When appropriate, organize tasks into incremental implementation slices.
 
 A slice should deliver a coherent and testable part of the approved scope.
@@ -200,57 +205,15 @@ Avoid plans that postpone all meaningful testing until the final task.
 
 Prefer continuous integration and verification as implementation progresses.
 
-### 4.7 Plan Backend Work — Java and Quarkus
+### 4.7 Technology-Specific Guidance
 
-When the project uses Quarkus, consider the implementation work required for:
+Planning guidance for backend and frontend work depends on the project's technology stack. The project's own standards and conventions are authoritative.
 
-- REST resources and endpoint contracts.
-- Application or domain services.
-- CDI wiring and component configuration.
-- DTOs and validation.
-- Persistence and repository changes.
-- Transaction management.
-- Exception handling and API error contracts.
-- Authentication and authorization integration.
-- Configuration and environment-specific settings.
-- Messaging or asynchronous processing when applicable.
-- Health checks, metrics, logging, and tracing.
+Guidance for the reference stack (Java / Quarkus, Vue 3) is in [`references/java-quarkus-vue.md`](references/java-quarkus-vue.md). Load it only when the project uses that stack.
 
-Include the relevant testing work, potentially using:
+For another stack, use the equivalent stack profile adopted by the project. Do not apply reference-stack conventions to a project that does not use them.
 
-- JUnit 5.
-- Quarkus Test.
-- REST Assured.
-- Testcontainers.
-- Project-adopted mocking and assertion libraries.
-
-Use the actual project dependencies and conventions. Do not introduce a new library or change Quarkus versions implicitly.
-
-### 4.8 Plan Frontend Work — Vue 3
-
-When the project uses Vue 3, consider:
-
-- Component creation or modification.
-- Composition API and Single File Components.
-- Composables and reusable logic.
-- TypeScript or JavaScript according to the project.
-- Routing and navigation.
-- State management using the existing solution.
-- API client integration.
-- Forms and validation.
-- Loading, empty, success, and error states.
-- Accessibility and responsive behavior.
-- Frontend security constraints.
-
-Include the relevant testing work, potentially using:
-
-- Vitest.
-- Vue Test Utils.
-- Playwright.
-
-Do not assume Pinia, a UI framework, or other dependencies are present. Inspect the project before planning work that depends on them.
-
-### 4.9 Plan Integration and Contract Work
+### 4.8 Plan Integration and Contract Work
 
 Identify work required to integrate backend and frontend components.
 
@@ -268,7 +231,7 @@ Consider:
 
 If backend and frontend work can proceed in parallel, define the shared contract first and make it an explicit dependency or deliverable.
 
-### 4.10 Plan Data and Migration Work
+### 4.9 Plan Data and Migration Work
 
 When the design changes persisted data, include tasks for:
 
@@ -287,7 +250,7 @@ Mark destructive or irreversible operations explicitly.
 
 Such operations require human approval before implementation. They must never be hidden inside a generic database task.
 
-### 4.11 Plan Security Work
+### 4.10 Plan Security Work
 
 Include explicit security-related tasks when required by the design.
 
@@ -306,7 +269,7 @@ Do not assume security is covered simply because the feature implementation is c
 
 Refer to `standards/SECURITY-STANDARDS.md`.
 
-### 4.12 Plan Documentation and Operations
+### 4.11 Plan Documentation and Operations
 
 Include documentation and operational tasks when affected.
 

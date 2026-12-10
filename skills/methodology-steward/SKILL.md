@@ -1,3 +1,8 @@
+---
+name: methodology-steward
+description: Maintains and improves the AI-Native Engineering methodology itself. Analyses engineering feedback, metrics and recurring friction, checks consistency across methodology documents, and proposes versioned improvements for human approval.
+---
+
 # Methodology Steward Skill
 
 **Version:** 1.0  

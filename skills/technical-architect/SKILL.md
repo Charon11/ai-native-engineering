@@ -1,4 +1,7 @@
-
+---
+name: technical-architect
+description: Produces the Technical Design and Architecture Decision Records (ADRs) for an approved Engineering Specification. Analyses the existing architecture, impacted components, interfaces, data, security and non-functional concerns, evaluates alternatives, and submits significant decisions for human approval (gate G3).
+---
 
 # Technical Architect Skill
 
@@ -136,47 +139,15 @@ Do not present personal preference as an architectural constraint.
 
 Minor implementation choices do not require a formal options analysis or an ADR.
 
-### 4.4 Backend Design — Java and Quarkus
+### 4.4 Technology-Specific Guidance
 
-When the project uses Quarkus, consider the existing architecture and conventions for:
+Design guidance for backend and frontend components depends on the project's technology stack. The project's own standards and conventions are authoritative.
 
-- REST resources and endpoint boundaries.
-- Application and domain services.
-- CDI dependency injection and component lifecycle.
-- DTOs, domain models, and mapping responsibilities.
-- Jakarta Bean Validation.
-- Persistence and repository responsibilities.
-- Transaction boundaries.
-- Exception handling and API error responses.
-- Configuration and environment-specific settings.
-- Authentication and authorization extensions already adopted by the project.
-- Asynchronous processing or messaging when justified.
-- Health checks, metrics, logging, and tracing.
+Guidance for the reference stack (Java / Quarkus, Vue 3) is in [`references/java-quarkus-vue.md`](references/java-quarkus-vue.md). Load it only when the project uses that stack.
 
-Do not impose a specific persistence framework, messaging system, authentication provider, or architectural style without evidence that it is required.
+For another stack, use the equivalent stack profile adopted by the project. Do not apply reference-stack conventions to a project that does not use them.
 
-The design should remain consistent with the project's existing Quarkus version and dependencies. Version upgrades are separate technical decisions and require explicit justification and approval.
-
-### 4.5 Frontend Design — Vue 3
-
-When the project uses Vue 3, consider:
-
-- Component boundaries and responsibilities.
-- Composition API and Single File Components.
-- `<script setup>` where consistent with project conventions.
-- TypeScript or JavaScript according to the project's established choice.
-- Composables and reusable logic.
-- Routing and navigation.
-- State management, using the existing solution.
-- API client and backend integration.
-- Form validation and user input handling.
-- Loading, empty, success, and error states.
-- Accessibility and responsive behavior.
-- Frontend security constraints.
-
-Do not introduce Pinia, a UI component library, a form framework, or another dependency simply because it is commonly used. First inspect the existing project and establish whether the dependency is justified.
-
-### 4.6 API and Integration Design
+### 4.5 API and Integration Design
 
 For backend/frontend or service-to-service interactions, define:
 
@@ -195,7 +166,7 @@ Ensure that the frontend and backend designs agree on the same contract.
 
 Identify breaking changes and their impact on existing consumers.
 
-### 4.7 Data Architecture and Migrations
+### 4.6 Data Architecture and Migrations
 
 When persistence is affected, analyze:
 
@@ -215,7 +186,7 @@ Identify whether a migration is:
 
 Never propose or authorize a destructive data migration as an implicit implementation detail. Explain the impact and request explicit human approval.
 
-### 4.8 Security by Design
+### 4.7 Security by Design
 
 Apply the Security Standards throughout the design.
 
@@ -237,7 +208,7 @@ Identify security-sensitive design decisions and escalate them when requirements
 
 Do not invent an authentication model or weaken existing security controls to simplify implementation.
 
-### 4.9 Non-Functional Requirements
+### 4.8 Non-Functional Requirements
 
 Evaluate the solution against applicable non-functional requirements.
 
@@ -258,7 +229,7 @@ If the specification does not define a measurable target where one is necessary,
 
 Do not invent numerical performance or availability commitments.
 
-### 4.10 Testing Architecture
+### 4.9 Testing Architecture
 
 Define the testing strategy needed to validate the proposed design.
 
@@ -272,9 +243,7 @@ Consider:
 - End-to-end tests for critical user journeys.
 - Security and resilience tests when relevant.
 
-For Quarkus, align with the project's testing conventions, potentially including JUnit 5, Quarkus Test, REST Assured, and Testcontainers.
-
-For Vue 3, align with the project's conventions, potentially including Vitest, Vue Test Utils, and Playwright.
+Align with the project's testing conventions and tooling. For the reference stack, see `references/java-quarkus-vue.md`.
 
 Map important Acceptance Criteria to the relevant verification levels.
 

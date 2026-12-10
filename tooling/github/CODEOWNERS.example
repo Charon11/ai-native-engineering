@@ -1,0 +1,7 @@
+# Copy to .github/CODEOWNERS and enable "Require review from Code Owners" on the
+# default branch. Every change to an engineering artefact then needs a review
+# from a designated human owner: an agent cannot approve its own artefacts.
+
+/engineering/                     @your-org/engineering-owners
+/engineering/adr/                 @your-org/architects
+/engineering/methodology.json     @your-org/engineering-owners

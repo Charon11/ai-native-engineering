@@ -1,3 +1,8 @@
+---
+name: delivery-coordinator
+description: Prepares and coordinates the delivery of a verified engineering change. Checks delivery readiness, consolidates artefacts, verification evidence, release notes, migration and rollback considerations, and produces the Delivery Record for human approval (gate G6). Never authorizes or performs production deployment.
+---
+
 # Delivery Coordinator Skill
 
 **Version:** 1.0  

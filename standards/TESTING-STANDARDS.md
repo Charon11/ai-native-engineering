@@ -3,7 +3,7 @@
 **Document:** `standards/TESTING-STANDARDS.md`  
 **Version:** 1.0  
 **Status:** Draft  
-**Technology Stack:** Java / Quarkus / Vue 3  
+**Technology Stack:** Technology-independent (reference stack profile: [`stacks/java-quarkus-vue/`](stacks/java-quarkus-vue/))  
 **Scope:** Backend, Frontend, Integration and End-to-End Testing
 
 ## 1. Purpose
@@ -37,7 +37,34 @@ Tests must be derived from requirements and acceptance criteria.
 - Tests must verify observable behavior rather than internal implementation details.
 - Missing or ambiguous acceptance criteria must be escalated.
 
-Tests should be traceable to requirement and acceptance criterion identifiers.
+Tests must be traceable to acceptance criterion identifiers. Each automated acceptance test names the identifier it verifies (for example `AC-003` in the test name or display name), so that traceability can be checked automatically (`tooling/check_artefacts.py`).
+
+### 2.1.1 Acceptance Tests First
+
+Acceptance criteria are turned into executable tests before the implementation is written:
+
+1. After plan approval (G4), the first implementation task writes the automated tests for the acceptance criteria in scope.
+2. These tests are executed and must **fail for the expected reason** before the implementation starts. The failing run is recorded as evidence.
+3. The implementation is then written to make them pass, without changing their expectations.
+4. For a Bug Fix, the regression test must reproduce the defect before the correction.
+
+Changing an acceptance test after it was written requires a change to the approved acceptance criterion, not just a code change.
+
+When a test-first approach is impractical (for example exploratory UI work), the reason is recorded in the Implementation Summary, and the tests must still exist before verification.
+
+### 2.1.2 Challenge Tests During Verification
+
+The Verification Engineer does not rely only on the tests written by the Implementation Engineer, which share the implementer's assumptions.
+
+The verifier designs additional test cases from the specification alone (boundaries, error paths, edge cases, misuse), without reading the implementation tests first:
+
+| Risk tier | Challenge tests |
+|---|---|
+| R0 | Recommended for the changed behaviour |
+| R1 | Required for each Must requirement |
+| R2 | Required for every acceptance criterion, and for each security-relevant behaviour |
+
+Challenge tests that reveal a defect are reported as findings and added to the test suite through the implementation task, so that the verifier does not silently modify the implementation.
 
 ### 2.2 Risk-based Testing
 
@@ -109,245 +136,17 @@ Contract testing may be implemented within integration or end-to-end tests, or t
 
 The levels are complementary. They must not be treated as interchangeable.
 
-## 4. Backend Testing — Java and Quarkus
+## 4. Technology-Specific Standards
 
-### 4.1 Unit Tests
+This document defines technology-independent expectations. Stack-specific conventions are defined in stack profiles under `stacks/`.
 
-Unit tests verify isolated business logic without starting the Quarkus application.
+For the reference stack (Java / Quarkus, Vue 3), see [`stacks/java-quarkus-vue/TESTING-STANDARDS.md`](stacks/java-quarkus-vue/TESTING-STANDARDS.md).
 
-Recommended tooling:
+A project using another stack must adopt or define an equivalent profile.
 
-- JUnit 5.
-- AssertJ where adopted by the project.
-- Mockito where mocking is justified.
+## 5. End-to-End Testing
 
-Use unit tests for:
-
-- Domain rules.
-- Calculations and transformations.
-- Validation logic.
-- Decision-making algorithms.
-- Pure application logic.
-- Edge cases and error conditions.
-
-Guidelines:
-
-- Keep tests fast.
-- Avoid loading the Quarkus runtime unnecessarily.
-- Avoid mocking every dependency by default.
-- Prefer testing real business behavior.
-- Use parameterized tests when multiple inputs exercise the same rule.
-- Keep test names descriptive.
-
-A unit test should not require a database, network, or application server.
-
-### 4.2 Quarkus Component and Integration Tests
-
-Use `@QuarkusTest` when behavior depends on the Quarkus runtime or its integrated components.
-
-Typical use cases:
-
-- CDI dependency injection.
-- Application services requiring container-managed dependencies.
-- Configuration behavior.
-- Transactional behavior.
-- Persistence integration.
-- REST resource behavior.
-
-Recommended tooling:
-
-- Quarkus JUnit 5 integration.
-- `@QuarkusTest`.
-- REST Assured for HTTP endpoint testing.
-- Testcontainers for dependencies requiring realistic infrastructure.
-
-Tests should verify the behavior of integrated components rather than simply repeat unit tests with the runtime enabled.
-
-### 4.3 REST API Tests
-
-REST endpoints must be tested at the HTTP boundary.
-
-Verify where applicable:
-
-- HTTP methods and status codes.
-- Request validation.
-- Response structure.
-- Serialization and deserialization.
-- Authentication and authorization.
-- Error responses.
-- Pagination and filtering.
-- Content types.
-- Compatibility with documented API contracts.
-
-REST Assured is the recommended starting point for Quarkus REST endpoint tests.
-
-Tests must not rely exclusively on calling resource methods directly. HTTP-level behavior must be verified.
-
-### 4.4 Persistence Tests
-
-Persistence behavior must be verified against a suitable database environment.
-
-Tests should cover where applicable:
-
-- Repository operations.
-- Transaction boundaries.
-- Constraints and uniqueness.
-- Entity relationships.
-- Query behavior.
-- Pagination.
-- Data consistency.
-- Migration compatibility.
-
-Prefer a real database engine for integration tests when database-specific behavior matters.
-
-Testcontainers may be used to provide reproducible database instances.
-
-An in-memory database can be useful for fast tests, but it must not be assumed to behave identically to the production database.
-
-Tests using mocks for repositories do not constitute persistence integration tests.
-
-### 4.5 External Dependencies
-
-External integrations must be tested at the appropriate boundary.
-
-- Unit tests may mock external adapters.
-- Integration tests may use controlled containers or test services.
-- HTTP integrations should verify request and response handling.
-- Failure, timeout, and retry behavior should be tested where relevant.
-
-Do not make automated tests depend on uncontrolled third-party services.
-
-When a real external service cannot be used, the limitation must be documented and the integration boundary tested through a controlled alternative.
-
-### 4.6 Quarkus Integration Tests
-
-`@QuarkusIntegrationTest` can be used to verify the packaged application.
-
-It is particularly relevant when validating:
-
-- Packaging behavior.
-- Runtime configuration.
-- Native executable behavior, when applicable.
-- Application startup and shutdown.
-- Deployment-specific integration behavior.
-
-These tests complement `@QuarkusTest`; they do not replace unit and component testing.
-
-Use them selectively according to the deployment model and project risk.
-
-### 4.7 Test Profiles and Configuration
-
-Use Quarkus test profiles when different configuration or runtime conditions need to be verified.
-
-- Keep test configuration separate from production configuration.
-- Never expose production credentials in tests.
-- Avoid duplicating configuration unnecessarily.
-- Make environment assumptions explicit.
-- Keep test profiles focused and understandable.
-
-## 5. Frontend Testing — Vue 3
-
-### 5.1 Unit Tests
-
-Unit tests verify isolated frontend logic.
-
-Recommended tooling:
-
-- Vitest.
-- TypeScript where adopted.
-- Standard assertion and mocking facilities provided by the test framework.
-
-Typical use cases:
-
-- Composables.
-- Utility functions.
-- Formatting and transformation logic.
-- Validation rules.
-- Derived state.
-- Complex state transitions.
-
-Tests should focus on observable behavior and avoid coupling to implementation details.
-
-### 5.2 Component Tests
-
-Vue components must be tested at the component boundary.
-
-Recommended tooling:
-
-- Vitest.
-- Vue Test Utils.
-
-Verify where applicable:
-
-- Rendering based on props.
-- User interactions.
-- Emitted events.
-- Conditional rendering.
-- Loading and error states.
-- Empty states.
-- Accessibility-relevant behavior.
-- Integration with composables or stores.
-
-Guidelines:
-
-- Test through the component's public interface.
-- Prefer user-visible behavior over internal instance inspection.
-- Avoid testing Vue implementation details.
-- Keep component tests isolated.
-- Mock external boundaries rather than the component behavior under test.
-
-### 5.3 Composables and State Management
-
-Composables and shared state must have dedicated tests when they contain meaningful logic.
-
-Verify:
-
-- Initial state.
-- State transitions.
-- Derived values.
-- Side effects.
-- Error handling.
-- Cleanup and lifecycle behavior.
-- Interactions with dependencies.
-
-Pinia stores should be tested according to their responsibilities.
-
-Avoid testing simple state declarations that provide no meaningful behavior.
-
-### 5.4 Frontend API Integration
-
-Frontend API integration must verify:
-
-- Request construction.
-- Response handling.
-- Loading states.
-- Error handling.
-- Empty results.
-- Authentication-related behavior where applicable.
-- Serialization and data transformation.
-
-Use controlled API responses in automated frontend tests.
-
-Avoid relying on a live backend for ordinary component and unit tests.
-
-### 5.5 Accessibility Testing
-
-Important interactive components should be tested for accessibility.
-
-Consider:
-
-- Semantic HTML.
-- Accessible names.
-- Keyboard navigation.
-- Focus behavior.
-- Form labels and validation messages.
-- Appropriate roles and states.
-
-Automated accessibility checks can be used to identify common problems, but they do not replace manual accessibility evaluation.
-
-## 6. End-to-End Testing
-
-### 6.1 Purpose
+### 5.1 Purpose
 
 End-to-end tests verify complete user journeys across the frontend and backend.
 
@@ -361,7 +160,7 @@ Use end-to-end tests for critical user journeys, such as:
 - Important validation and error scenarios.
 - Interactions involving several system components.
 
-### 6.2 Test Environment
+### 5.2 Test Environment
 
 End-to-end tests must run against a controlled application environment.
 
@@ -376,7 +175,7 @@ The environment should define:
 
 Avoid executing end-to-end tests against uncontrolled production systems.
 
-### 6.3 Test Design
+### 5.3 Test Design
 
 - Focus on critical user journeys.
 - Keep tests independent where practical.
@@ -388,7 +187,7 @@ Avoid executing end-to-end tests against uncontrolled production systems.
 
 End-to-end tests should not attempt to duplicate every unit or component test.
 
-### 6.4 Visual Testing
+### 5.4 Visual Testing
 
 Visual regression testing may be introduced when visual consistency is important.
 
@@ -402,11 +201,11 @@ It should be used selectively and must account for:
 
 Visual comparisons must not become a substitute for functional testing.
 
-## 7. Contract Testing
+## 6. Contract Testing
 
-### 7.1 API Contracts
+### 6.1 API Contracts
 
-The Quarkus backend and Vue frontend must agree on API contracts.
+The backend and frontend must agree on API contracts.
 
 Contract verification should consider:
 
@@ -421,7 +220,7 @@ Contract verification should consider:
 
 OpenAPI may serve as the shared API contract.
 
-### 7.2 Compatibility
+### 6.2 Compatibility
 
 When an API changes, verify the impact on its consumers.
 
@@ -438,7 +237,7 @@ Breaking changes require an explicit migration strategy.
 
 Generated API clients may be used when justified, but generated code must remain reproducible and must not be manually modified unless the project explicitly supports that approach.
 
-## 8. Test Data and Test Fixtures
+## 7. Test Data and Test Fixtures
 
 Test data must be explicit, controlled, and understandable.
 
@@ -452,9 +251,9 @@ Test data must be explicit, controlled, and understandable.
 
 Fixtures must represent realistic scenarios without introducing unnecessary complexity.
 
-## 9. Coverage and Quality Metrics
+## 8. Coverage and Quality Metrics
 
-### 9.1 Coverage
+### 8.1 Coverage
 
 Code coverage is an indicator, not proof of correctness.
 
@@ -478,7 +277,7 @@ Priority should be given to testing:
 - Important error paths.
 - High-risk integrations.
 
-### 9.2 Useful Metrics
+### 8.2 Useful Metrics
 
 The following indicators may be used:
 
@@ -493,7 +292,7 @@ The following indicators may be used:
 
 Metrics should support engineering improvement rather than encourage artificial optimization.
 
-## 10. CI Quality Gates
+## 9. CI Quality Gates
 
 Automated tests must be integrated into the project's CI pipeline.
 
@@ -516,7 +315,7 @@ A failed mandatory quality gate must be visible and must not be silently ignored
 
 Skipped or unavailable checks must be reported explicitly.
 
-## 11. AI-Assisted Testing Rules
+## 10. AI-Assisted Testing Rules
 
 AI agents creating or executing tests must:
 
@@ -529,13 +328,14 @@ AI agents creating or executing tests must:
 7. Keep tests deterministic and independent.
 8. Use realistic and controlled test data.
 9. Execute the tests they report as executed.
-10. Report failures, skipped tests, and environmental limitations.
-11. Avoid modifying tests simply to make an implementation pass.
-12. Escalate when requirements are ambiguous or expected behavior is unclear.
+10. Write acceptance tests before the implementation and record that they failed first (§2.1.1).
+11. Report failures, skipped tests, and environmental limitations.
+12. Avoid modifying tests simply to make an implementation pass.
+13. Escalate when requirements are ambiguous or expected behavior is unclear.
 
 An agent must never claim that a test passed unless it actually executed and observed a successful result.
 
-### 11.1 Test Modification Restrictions
+### 10.1 Test Modification Restrictions
 
 When an implementation causes a test failure, the agent must first investigate the failure.
 
@@ -549,7 +349,7 @@ It must not automatically:
 
 Changes to test expectations must be justified by the approved specification.
 
-## 12. Verification Evidence
+## 11. Verification Evidence
 
 The Verification Report must record:
 
@@ -572,7 +372,7 @@ The report must distinguish between:
 
 The absence of a test failure is not evidence that a test was executed.
 
-## 13. Definition of Testing Quality
+## 12. Definition of Testing Quality
 
 Testing is considered adequate when:
 
@@ -587,7 +387,7 @@ Testing is considered adequate when:
 
 The appropriate depth of testing must be justified by the change's risk and impact.
 
-## 14. Related Documents
+## 13. Related Documents
 
 - `../methodology/AI-NATIVE-ENGINEERING-METHODOLOGY.md`
 - `../contracts/PHASE-CONTRACTS.md`
@@ -597,7 +397,7 @@ The appropriate depth of testing must be justified by the change's risk and impa
 - `SECURITY-STANDARDS.md`
 - `DOCUMENTATION-STANDARDS.md`
 
-## 15. Evolution
+## 14. Evolution
 
 These standards are expected to evolve with the project's architecture, testing infrastructure, and engineering practices.
 

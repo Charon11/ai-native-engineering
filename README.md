@@ -4,7 +4,7 @@
 
 | | |
 |---|---|
-| Version | 1.0 |
+| Version | 1.1 |
 | Status | Draft for adoption |
 | Scope | Software Engineering |
 | Operating approach | Human-in-the-loop |
@@ -72,7 +72,15 @@ Engineering work is classified to determine the appropriate lifecycle depth.
 | Bug Fix | Correction of an identified defect, including reproduction and regression verification |
 | Technical Initiative | Technical improvement or structural work, generally requiring deeper analysis and design |
 
-The selected work type determines which activities and approval gates are required.
+The work type selects the workflow. A separate **risk tier** sets the depth within it:
+
+| Tier | When | Gates | Verification |
+|---|---|---|---|
+| R0 Low | One component, existing pattern, reversible, no contract/data/security impact | One combined approval (G1+G2+G4) on a Lightweight Change Record, then G5 (G6 combined) | Basic |
+| R1 Standard | Several components, backward-compatible contract or schema change | G1, G2, G3 if a significant decision, G4, G5, G6 | Standard |
+| R2 High | Security, sensitive data, migration, breaking change, architecture, production infrastructure | All gates, ADRs, rollback plan | Extended |
+
+The full criteria are in [Methodology §4.5](methodology/AI-NATIVE-ENGINEERING-METHODOLOGY.md#45-risk-tiers). When in doubt, the higher tier applies.
 
 ## Human-in-the-Loop
 
@@ -84,7 +92,7 @@ Human approval is required at defined decision points, including:
 - Approval of the Engineering Specification.
 - Approval of significant technical decisions.
 - Approval of the Implementation Plan.
-- Review of verification results.
+- Review of the code changes and verification results (G5).
 - Final delivery approval.
 
 Agents must stop and escalate when they encounter ambiguity, scope expansion, unauthorized dependencies, sensitive security changes, destructive operations, or decisions outside their authority.
@@ -103,17 +111,45 @@ ai-native-engineering/
 ├── operating-model/
 │   └── AGENT-OPERATING-MODEL.md
 ├── standards/
+│   ├── README.md
+│   ├── CODE-QUALITY-STANDARDS.md
+│   ├── TESTING-STANDARDS.md
+│   ├── SECURITY-STANDARDS.md
+│   ├── DOCUMENTATION-STANDARDS.md
+│   └── stacks/
+│       └── java-quarkus-vue/     # Reference stack profile
 ├── workflows/
+│   ├── README.md
+│   ├── ENGINEERING-LIFECYCLE.md
+│   ├── FEATURE-WORKFLOW.md
+│   ├── CHANGE-WORKFLOW.md
+│   ├── BUG-FIX-WORKFLOW.md
+│   └── TECHNICAL-INITIATIVE-WORKFLOW.md
 ├── templates/
 │   ├── README.md
+│   ├── LIGHTWEIGHT-CHANGE.md      # R0 only
 │   ├── ENGINEERING-BRIEF.md
+│   ├── DIAGNOSTIC-REPORT.md
 │   ├── ENGINEERING-SPECIFICATION.md
 │   ├── TECHNICAL-DESIGN.md
+│   ├── ADR.md
 │   ├── IMPLEMENTATION-PLAN.md
+│   ├── IMPLEMENTATION-SUMMARY.md
 │   ├── VERIFICATION-REPORT.md
-│   └── DELIVERY-RECORD.md
+│   ├── DELIVERY-RECORD.md
+│   ├── ESCALATION-REPORT.md
+│   └── AGENTS.md                 # Project instruction file for agents
 ├── skills/
+│   ├── README.md
+│   └── <skill>/
+│       ├── SKILL.md
+│       └── references/           # Stack-specific guidance, loaded on demand
+├── tooling/                      # Automated checks and metrics
+│   ├── check_artefacts.py
+│   └── github/                   # CI workflow and CODEOWNERS to copy
 └── examples/
+    ├── feature-r1/               # Feature, risk tier R1
+    └── bugfix-r0/                # Bug Fix, risk tier R0
 ```
 
 ### Directory responsibilities
@@ -123,11 +159,16 @@ ai-native-engineering/
 | `methodology/` | Defines the methodology, principles, lifecycle, and governance |
 | `contracts/` | Defines phase inputs, outputs, responsibilities, and transition conditions |
 | `operating-model/` | Defines how humans, orchestrators, and specialized agents collaborate |
-| `standards/` | Defines engineering standards and quality expectations |
+| `standards/` | Defines technology-independent engineering standards, extended by stack profiles under `standards/stacks/` |
 | `workflows/` | Describes operational workflows that orchestrate engineering activities |
 | `templates/` | Provides standardized engineering artefacts |
 | `skills/` | Contains reusable instructions and capabilities for AI agents |
-| `examples/` | Provides illustrative examples of methodology application |
+| `tooling/` | Provides automated checks of artefacts, gates and traceability, and metrics |
+| `examples/` | Provides worked examples, also used as tooling test fixtures |
+
+## Automated Controls
+
+Gates and traceability are enforced by checks, not only by discipline. [`tooling/check_artefacts.py`](tooling/README.md) validates artefact metadata, gate order per risk tier, requirement → acceptance criterion → task → test → verification traceability, and that every approval was given by a human who approved the pull request. It also computes the methodology metrics.
 
 ## Governance and Traceability
 
@@ -167,12 +208,18 @@ AI-Native Engineering is:
 
 ## Getting Started
 
-1. Read the methodology document.
-2. Understand the phase contracts.
-3. Review the agent operating model.
-4. Use the appropriate templates for engineering work.
-5. Follow the workflows to coordinate the lifecycle.
-6. Review outcomes and improve the process.
+1. Read the methodology document, in particular the risk tiers (§4.5).
+2. Understand the phase contracts and the agent operating model.
+3. Look at the worked examples in [`examples/`](examples/README.md).
+
+To adopt the methodology in a project:
+
+1. Copy [`templates/AGENTS.md`](templates/AGENTS.md) to the project root and fill it in.
+2. Choose or define a stack profile under `standards/stacks/`.
+3. Install the skills in the project's agent tool (see [`skills/README.md`](skills/README.md#installation)).
+4. Set up the automated checks, `CODEOWNERS` and required reviews ([`tooling/README.md`](tooling/README.md#adoption-in-a-project)).
+5. Isolate the agents' execution environment ([Security Standards §11.4](standards/SECURITY-STANDARDS.md)).
+6. Start with R0 and R1 changes, then review the metrics and improve the process.
 
 ## Status
 

@@ -35,6 +35,8 @@ A Technical Initiative can start when:
 
 The initial request may describe a problem rather than a predefined solution.
 
+**Risk tier.** The risk tier (R0, R1, R2) is proposed in the Engineering Brief and confirmed at G1. It determines which gates, artefacts and verification level apply in this workflow ([Methodology §4.5](../methodology/AI-NATIVE-ENGINEERING-METHODOLOGY.md#45-risk-tiers)). A Technical Initiative is at least R1. Each increment may be assessed separately, but never below the tier of the initiative without a documented decision.
+
 ## 3. Workflow
 
 ### Step 1 — Intake and Technical Assessment
@@ -144,6 +146,8 @@ Where an increment can be represented as a separate Change or Feature, the corre
 
 The parent Technical Initiative retains overall coordination and traceability.
 
+**Approval:** No separate gate. The code changes are reviewed by the human at G5, together with the Verification Report.
+
 ### Step 7 — Increment Verification
 
 The Verification Engineer verifies each increment according to its scope and risk.
@@ -175,7 +179,7 @@ The assessment checks:
 - Residual technical debt or known limitations.
 - Achievement of defined success indicators.
 
-**Approval:** G5 — Initiative Verification Report.
+**Approval:** G5 — Code review and Initiative Verification Report.
 
 ### Step 9 — Delivery and Closure
 

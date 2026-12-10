@@ -73,6 +73,8 @@ The level of analysis, documentation and verification must be proportional to th
 
 A small bug fix does not require the same documentation effort as a major architectural initiative.
 
+Proportionality is not left to the agent's judgement: it is set by the risk tier confirmed at G1 ([Methodology §4.5 — Risk Tiers](../methodology/AI-NATIVE-ENGINEERING-METHODOLOGY.md#45-risk-tiers)).
+
 However, no phase may silently bypass a mandatory security, safety or acceptance requirement.
 
 ### 2.7 Failure and rework
@@ -173,13 +175,11 @@ The Engineering Brief must contain:
 
 ## Human approval
 
-<required>
+**Mandatory approval gate: G1.**
 
 The human owner must validate the Engineering Brief.
 
 Approval confirms that the request has been understood correctly and that the proposed scope is acceptable.
-
-</required>
 
 ## Exit conditions
 
@@ -281,13 +281,11 @@ Acceptance criteria should use stable identifiers such as `AC-001`.
 
 ## Human approval
 
-<required>
+**Mandatory approval gate: G2.**
 
 The human owner must approve the Engineering Specification.
 
 Approval confirms that the expected behaviour and acceptance criteria are correct.
-
-</required>
 
 ## Exit conditions
 
@@ -384,6 +382,8 @@ An ADR should be created when a decision:
 
 Small implementation choices do not require an ADR.
 
+Template: `templates/ADR.md`.
+
 ## Validation criteria
 
 - The proposed design satisfies the specification.
@@ -397,13 +397,11 @@ Small implementation choices do not require an ADR.
 
 ## Human approval
 
-<required>
+**Mandatory approval gate: G3.**
 
 The human owner must approve significant technical decisions and the Technical Design.
 
 The level of approval may be lighter for low-risk changes, but architectural decisions must never be silently accepted by an agent.
-
-</required>
 
 ## Exit conditions
 
@@ -450,7 +448,7 @@ The agent must:
 3. Identify dependencies between tasks.
 4. Define the expected outcome of each task.
 5. Identify files, modules or components likely to be affected.
-6. Identify required tests.
+6. Identify required tests, and plan the acceptance tests as the first task (tests first, failing before implementation).
 7. Identify migration and compatibility tasks.
 8. Identify documentation updates.
 9. Identify potential risks and blockers.
@@ -508,13 +506,11 @@ Each task should have:
 
 ## Human approval
 
-<required>
+**Mandatory approval gate: G4.**
 
 The human owner must approve the Implementation Plan before implementation begins.
 
 Approval authorises the agent to execute the defined tasks within their agreed boundaries.
-
-</required>
 
 ## Exit conditions
 
@@ -563,7 +559,7 @@ The agent must:
 2. Follow the approved Implementation Plan.
 3. Implement tasks incrementally.
 4. Respect existing coding conventions.
-5. Write or update automated tests.
+5. Write the acceptance tests first and confirm they fail for the expected reason, then write or update the other automated tests.
 6. Keep changes focused and scoped.
 7. Execute relevant local checks.
 8. Report implementation decisions.
@@ -603,6 +599,8 @@ The implementation output consists of:
 
 ### Implementation Summary
 
+Template: `templates/IMPLEMENTATION-SUMMARY.md`.
+
 The summary should contain:
 
 | Section | Description |
@@ -629,7 +627,9 @@ The summary should contain:
 
 ## Human approval
 
-The human owner retains responsibility for reviewing the implementation.
+There is no separate approval gate at the end of Implementation.
+
+The human owner retains responsibility for reviewing the implementation. This code review is performed at gate G5, together with the Verification Report.
 
 The implementation phase does not authorise the agent to approve its own delivery.
 
@@ -693,6 +693,8 @@ Whenever practical, verification should be performed by an agent or process inde
 
 The verification agent must have access to the actual implementation and test results, not just a description of the work.
 
+The verification agent designs challenge tests from the specification alone, as required by the risk tier (Testing Standards §2.1.2).
+
 ## Verification levels
 
 Verification depth must be proportional to risk.
@@ -703,7 +705,7 @@ Verification depth must be proportional to risk.
 | Standard | Basic checks, integration tests, regression checks, code quality |
 | Extended | Standard checks, security analysis, performance or compatibility tests, additional integration validation |
 
-The required level must be determined by the change's risk, impact and engineering constraints.
+The minimum level is set by the risk tier: Basic for R0, Standard for R1, Extended for R2 (see [Methodology §4.5 — Risk Tiers](../methodology/AI-NATIVE-ENGINEERING-METHODOLOGY.md#45-risk-tiers)). A higher level may be chosen; a lower one may not.
 
 A higher-risk change must not be verified using only basic checks.
 
@@ -758,15 +760,13 @@ One or more mandatory criteria are not satisfied, or a critical issue remains un
 
 ## Human approval
 
-<required>
+**Mandatory approval gate: G5.**
 
-The human owner must review and approve the Verification Report.
+The human owner must review the code changes (typically the pull request) and the Verification Report, and approve both.
 
 A Pass with Exceptions requires explicit acceptance of the documented exceptions.
 
 A Fail cannot transition to Delivery.
-
-</required>
 
 ## Exit conditions
 
@@ -866,13 +866,11 @@ The Delivery Record must contain:
 
 ## Human approval
 
-<required>
+**Mandatory approval gate: G6.**
 
 The human owner must approve delivery readiness.
 
 Any actual release or production deployment remains subject to the applicable release governance and explicit authorisation.
-
-</required>
 
 ## Exit conditions
 
@@ -998,6 +996,10 @@ The seven phases provide a common framework, but not every change requires the s
 | Change | Proportionate lifecycle with all relevant approval gates |
 | Bug Fix | Reproduction, diagnosis, targeted specification, correction and regression verification |
 | Technical Initiative | Full lifecycle, potentially with multiple implementation and verification increments |
+
+The depth of execution is set by the **risk tier** (R0 Low, R1 Standard, R2 High), defined with its gates, artefacts and verification level in [Methodology §4.5 — Risk Tiers](../methodology/AI-NATIVE-ENGINEERING-METHODOLOGY.md#45-risk-tiers). Work type and risk tier are independent: a Bug Fix can be R0 or R2.
+
+At R0, the Brief, Specification and Plan are replaced by a single Lightweight Change Record (`templates/LIGHTWEIGHT-CHANGE.md`), approved once for G1, G2 and G4.
 
 A phase may be lightweight when its activities are genuinely unnecessary.
 
