@@ -87,9 +87,12 @@ Include actual execution results. Do not report unexecuted tests as passed.
 | Field | Value |
 |---|---|
 | Reviewed by | [TODO] |
+| Code review | [Pull request / review reference] |
 | Decision | Pending / Approved / Rejected |
 | Date | [TODO] |
 | Accepted Exceptions | [TODO or None] |
 | Comments | [TODO] |
+
+Gate G5 covers both the human review of the code changes and the acceptance of this report.
 
 A PASS WITH EXCEPTIONS requires explicit human acceptance of all documented exceptions.

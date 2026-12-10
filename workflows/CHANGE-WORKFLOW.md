@@ -99,6 +99,8 @@ The Implementation Engineer:
 
 Changes should remain focused and reviewable.
 
+**Approval:** No separate gate. The code changes are reviewed by the human at G5, together with the Verification Report.
+
 ### Step 5 — Verification
 
 The Verification Engineer:
@@ -111,7 +113,7 @@ The Verification Engineer:
 
 Verification depth must reflect the impact assessment.
 
-**Approval:** G5 — Verification Report.
+**Approval:** G5 — Code review and Verification Report.
 
 ### Step 6 — Delivery
 

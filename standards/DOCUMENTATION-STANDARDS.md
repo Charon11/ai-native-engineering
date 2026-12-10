@@ -3,7 +3,7 @@
 **Document:** `standards/DOCUMENTATION-STANDARDS.md`  
 **Version:** 1.0  
 **Status:** Draft  
-**Technology Stack:** Java / Quarkus / Vue 3  
+**Technology Stack:** Technology-independent (reference stack profile: [`stacks/java-quarkus-vue/`](stacks/java-quarkus-vue/))  
 **Scope:** Code, API, Architecture, Project and Operational Documentation
 
 ## 1. Purpose
@@ -221,155 +221,15 @@ An ADR is recommended for decisions that have significant or long-term impact, i
 
 Minor implementation choices do not require an ADR.
 
-## 6. Backend Documentation — Java and Quarkus
+## 6. Technology-Specific Standards
 
-### 6.1 Code Documentation
+This document defines technology-independent expectations. Stack-specific conventions are defined in stack profiles under `stacks/`.
 
-Code should primarily communicate intent through meaningful names, structure, and simple design.
+For the reference stack (Java / Quarkus, Vue 3), see [`stacks/java-quarkus-vue/DOCUMENTATION-STANDARDS.md`](stacks/java-quarkus-vue/DOCUMENTATION-STANDARDS.md).
 
-Comments should explain:
+A project using another stack must adopt or define an equivalent profile.
 
-- Why a non-obvious decision exists.
-- Important business or technical constraints.
-- Non-trivial side effects.
-- Complex algorithms.
-- Security-sensitive behavior.
-- Workarounds and known limitations.
-
-Avoid comments that simply repeat the code.
-
-### 6.2 JavaDoc
-
-JavaDoc should be used where it adds value, particularly for:
-
-- Public APIs.
-- Reusable libraries.
-- Complex public interfaces.
-- Non-obvious contracts.
-- Important extension points.
-
-JavaDoc should explain:
-
-- Purpose.
-- Expected behavior.
-- Parameters and constraints.
-- Return values.
-- Relevant exceptions.
-- Important side effects.
-
-Avoid generating verbose documentation for every private method when the code is already clear.
-
-### 6.3 Quarkus Configuration
-
-Document relevant application configuration.
-
-For important configuration properties, identify:
-
-- Property name.
-- Purpose.
-- Whether it is mandatory.
-- Default behavior, if any.
-- Environment-specific considerations.
-- Whether it contains sensitive information.
-
-Never document actual secret values.
-
-Quarkus configuration examples should be consistent with the project's configuration conventions.
-
-### 6.4 REST API Documentation
-
-REST APIs should be documented through OpenAPI when appropriate.
-
-The API contract should describe:
-
-- Endpoints and HTTP methods.
-- Request parameters.
-- Request and response schemas.
-- Authentication requirements.
-- Authorization expectations where relevant.
-- HTTP status codes.
-- Error response formats.
-- Pagination and filtering behavior.
-- Important constraints and examples.
-
-OpenAPI documentation must reflect the actual API behavior.
-
-Generated API documentation should be reviewed when API contracts change.
-
-### 6.5 Business Rules
-
-Important business rules should be documented at the appropriate level.
-
-Prefer:
-
-- Explicit specification requirements.
-- Meaningful domain model names.
-- Focused documentation near complex behavior.
-- Tests that demonstrate expected behavior.
-
-Avoid maintaining separate descriptions of business rules that can easily become inconsistent with implementation and tests.
-
-## 7. Frontend Documentation — Vue 3
-
-### 7.1 Component Documentation
-
-Vue components should be understandable through their public interface.
-
-For reusable or complex components, document:
-
-- Purpose.
-- Props.
-- Events.
-- Slots.
-- Important state behavior.
-- Dependencies.
-- Accessibility expectations.
-- Usage examples where useful.
-
-Avoid documenting trivial internal components unnecessarily.
-
-### 7.2 Composables
-
-Reusable composables should document:
-
-- Their purpose.
-- Inputs and parameters.
-- Returned values.
-- Reactive behavior.
-- Side effects.
-- Lifecycle assumptions.
-- Error handling.
-
-Composables should expose clear and predictable contracts.
-
-### 7.3 Frontend Architecture
-
-Document important frontend architecture decisions, such as:
-
-- Application structure.
-- Routing strategy.
-- State management.
-- API communication.
-- Authentication integration.
-- Error handling.
-- Shared component conventions.
-- Design system integration.
-
-Documentation should reflect the actual Vue 3 application structure.
-
-### 7.4 User-Facing Documentation
-
-When a feature changes user-visible behavior, update relevant user documentation where such documentation exists.
-
-This may include:
-
-- Usage instructions.
-- Configuration guides.
-- Help content.
-- Release notes.
-- Known limitations.
-
-## 8. Configuration and Operational Documentation
+## 7. Configuration and Operational Documentation
 
 Operational documentation must allow authorized contributors to understand and operate the application.
 
@@ -390,7 +250,7 @@ Never include credentials, tokens, private keys, or sensitive infrastructure det
 
 Commands must be verified against the actual project and deployment environment.
 
-## 9. Development Documentation
+## 8. Development Documentation
 
 Development documentation should help contributors work consistently.
 
@@ -410,7 +270,7 @@ Commands should be copyable and executable whenever possible.
 
 If a command depends on an environment or profile, document that dependency explicitly.
 
-## 10. Documentation and Testing
+## 9. Documentation and Testing
 
 Documentation must be verified as part of engineering verification.
 
@@ -429,7 +289,7 @@ Documentation tests should be automated where practical.
 
 A passing documentation lint check does not prove that the documented behavior is correct.
 
-## 11. AI-Generated Documentation
+## 10. AI-Generated Documentation
 
 AI agents may generate and update documentation, but must follow strict accuracy rules.
 
@@ -449,7 +309,7 @@ When implementation evidence is incomplete, the agent must mark the relevant inf
 
 Agents must not silently change approved architecture decisions through documentation edits.
 
-## 12. Documentation Definition of Done
+## 11. Documentation Definition of Done
 
 A change requiring documentation is considered complete when:
 
@@ -466,7 +326,7 @@ A change requiring documentation is considered complete when:
 
 Documentation that is not applicable to a change does not need to be created artificially.
 
-## 13. Documentation Lifecycle
+## 12. Documentation Lifecycle
 
 Documentation must follow the same general lifecycle as other engineering artifacts.
 
@@ -482,7 +342,7 @@ Documents should include an owner or responsible team when their maintenance is 
 
 Documentation must be reviewed when relevant changes affect its accuracy.
 
-## 14. Related Documents
+## 13. Related Documents
 
 - `../methodology/AI-NATIVE-ENGINEERING-METHODOLOGY.md`
 - `../contracts/PHASE-CONTRACTS.md`
@@ -492,7 +352,7 @@ Documentation must be reviewed when relevant changes affect its accuracy.
 - `TESTING-STANDARDS.md`
 - `SECURITY-STANDARDS.md`
 
-## 15. Evolution
+## 14. Evolution
 
 Documentation standards must evolve with project complexity, architecture, development practices, and operational needs.
 

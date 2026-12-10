@@ -59,17 +59,22 @@ Load standards according to the scope of the work:
 - `standards/TESTING-STANDARDS.md`
 - `standards/SECURITY-STANDARDS.md`
 - `standards/DOCUMENTATION-STANDARDS.md`
+- The stack profile adopted by the project (reference: `standards/stacks/java-quarkus-vue/`)
 
 ### Templates
 
 Use the relevant templates:
 
 - `templates/ENGINEERING-BRIEF.md`
+- `templates/DIAGNOSTIC-REPORT.md` (Bug Fix)
 - `templates/ENGINEERING-SPECIFICATION.md`
 - `templates/TECHNICAL-DESIGN.md`
+- `templates/ADR.md`
 - `templates/IMPLEMENTATION-PLAN.md`
+- `templates/IMPLEMENTATION-SUMMARY.md`
 - `templates/VERIFICATION-REPORT.md`
 - `templates/DELIVERY-RECORD.md`
+- `templates/ESCALATION-REPORT.md`
 
 Do not assume that previous conversations are authoritative.
 
@@ -120,7 +125,7 @@ Before proposing changes:
 - Review relevant configuration.
 - Identify dependencies and integration boundaries.
 
-The current reference stack is Java / Quarkus and Vue 3, but the actual project configuration is authoritative.
+The methodology provides a reference stack profile (Java / Quarkus, Vue 3), but the actual project configuration and its adopted stack profile are authoritative.
 
 Never assume that a project uses a particular library, version, database, authentication mechanism, or deployment platform without evidence.
 
@@ -409,7 +414,7 @@ Enforce the following gates:
 | G2 | Engineering Specification |
 | G3 | Significant Technical Design |
 | G4 | Implementation Plan |
-| G5 | Verification Results |
+| G5 | Implementation review and Verification Results |
 | G6 | Delivery |
 
 ### Approval Rules

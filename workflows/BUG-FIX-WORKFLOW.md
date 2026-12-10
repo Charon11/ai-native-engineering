@@ -80,7 +80,7 @@ The diagnostic agent:
 
 The diagnosis must not present an unverified hypothesis as a confirmed root cause.
 
-**Output:** Diagnostic findings linked to the Engineering Brief.
+**Output:** Diagnostic Report (`templates/DIAGNOSTIC-REPORT.md`) linked to the Engineering Brief.
 
 If the diagnosis reveals a broader architectural issue, security problem, or scope expansion, the work must be escalated and potentially reclassified.
 
@@ -139,6 +139,8 @@ The Implementation Engineer:
 
 Whenever practical, the regression test should demonstrate the defect before the correction and pass after the correction.
 
+**Approval:** No separate gate. The code changes are reviewed by the human at G5, together with the Verification Report.
+
 ### Step 8 — Verification
 
 The Verification Engineer:
@@ -150,7 +152,7 @@ The Verification Engineer:
 - Reviews applicable quality and security checks.
 - Records the verification evidence.
 
-**Approval:** G5 — Verification Report.
+**Approval:** G5 — Code review and Verification Report.
 
 If the original defect cannot be reproduced in the verification environment, this limitation must be explicitly recorded. It must not be reported as a confirmed correction without sufficient alternative evidence.
 

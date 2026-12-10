@@ -144,6 +144,8 @@ Where an increment can be represented as a separate Change or Feature, the corre
 
 The parent Technical Initiative retains overall coordination and traceability.
 
+**Approval:** No separate gate. The code changes are reviewed by the human at G5, together with the Verification Report.
+
 ### Step 7 — Increment Verification
 
 The Verification Engineer verifies each increment according to its scope and risk.
@@ -175,7 +177,7 @@ The assessment checks:
 - Residual technical debt or known limitations.
 - Achievement of defined success indicators.
 
-**Approval:** G5 — Initiative Verification Report.
+**Approval:** G5 — Code review and Initiative Verification Report.
 
 ### Step 9 — Delivery and Closure
 

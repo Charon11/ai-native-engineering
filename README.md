@@ -84,7 +84,7 @@ Human approval is required at defined decision points, including:
 - Approval of the Engineering Specification.
 - Approval of significant technical decisions.
 - Approval of the Implementation Plan.
-- Review of verification results.
+- Review of the code changes and verification results (G5).
 - Final delivery approval.
 
 Agents must stop and escalate when they encounter ambiguity, scope expansion, unauthorized dependencies, sensitive security changes, destructive operations, or decisions outside their authority.
@@ -103,17 +103,38 @@ ai-native-engineering/
 ├── operating-model/
 │   └── AGENT-OPERATING-MODEL.md
 ├── standards/
+│   ├── README.md
+│   ├── CODE-QUALITY-STANDARDS.md
+│   ├── TESTING-STANDARDS.md
+│   ├── SECURITY-STANDARDS.md
+│   ├── DOCUMENTATION-STANDARDS.md
+│   └── stacks/
+│       └── java-quarkus-vue/     # Reference stack profile
 ├── workflows/
+│   ├── README.md
+│   ├── ENGINEERING-LIFECYCLE.md
+│   ├── FEATURE-WORKFLOW.md
+│   ├── CHANGE-WORKFLOW.md
+│   ├── BUG-FIX-WORKFLOW.md
+│   └── TECHNICAL-INITIATIVE-WORKFLOW.md
 ├── templates/
 │   ├── README.md
 │   ├── ENGINEERING-BRIEF.md
+│   ├── DIAGNOSTIC-REPORT.md
 │   ├── ENGINEERING-SPECIFICATION.md
 │   ├── TECHNICAL-DESIGN.md
+│   ├── ADR.md
 │   ├── IMPLEMENTATION-PLAN.md
+│   ├── IMPLEMENTATION-SUMMARY.md
 │   ├── VERIFICATION-REPORT.md
-│   └── DELIVERY-RECORD.md
+│   ├── DELIVERY-RECORD.md
+│   └── ESCALATION-REPORT.md
 ├── skills/
-└── examples/
+│   ├── README.md
+│   └── <skill>/
+│       ├── SKILL.md
+│       └── references/           # Stack-specific guidance, loaded on demand
+└── examples/                     # Planned
 ```
 
 ### Directory responsibilities
@@ -123,11 +144,11 @@ ai-native-engineering/
 | `methodology/` | Defines the methodology, principles, lifecycle, and governance |
 | `contracts/` | Defines phase inputs, outputs, responsibilities, and transition conditions |
 | `operating-model/` | Defines how humans, orchestrators, and specialized agents collaborate |
-| `standards/` | Defines engineering standards and quality expectations |
+| `standards/` | Defines technology-independent engineering standards, extended by stack profiles under `standards/stacks/` |
 | `workflows/` | Describes operational workflows that orchestrate engineering activities |
 | `templates/` | Provides standardized engineering artefacts |
 | `skills/` | Contains reusable instructions and capabilities for AI agents |
-| `examples/` | Provides illustrative examples of methodology application |
+| `examples/` | Provides illustrative examples of methodology application (planned) |
 
 ## Governance and Traceability
 

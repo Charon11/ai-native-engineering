@@ -173,13 +173,11 @@ The Engineering Brief must contain:
 
 ## Human approval
 
-<required>
+**Mandatory approval gate: G1.**
 
 The human owner must validate the Engineering Brief.
 
 Approval confirms that the request has been understood correctly and that the proposed scope is acceptable.
-
-</required>
 
 ## Exit conditions
 
@@ -281,13 +279,11 @@ Acceptance criteria should use stable identifiers such as `AC-001`.
 
 ## Human approval
 
-<required>
+**Mandatory approval gate: G2.**
 
 The human owner must approve the Engineering Specification.
 
 Approval confirms that the expected behaviour and acceptance criteria are correct.
-
-</required>
 
 ## Exit conditions
 
@@ -384,6 +380,8 @@ An ADR should be created when a decision:
 
 Small implementation choices do not require an ADR.
 
+Template: `templates/ADR.md`.
+
 ## Validation criteria
 
 - The proposed design satisfies the specification.
@@ -397,13 +395,11 @@ Small implementation choices do not require an ADR.
 
 ## Human approval
 
-<required>
+**Mandatory approval gate: G3.**
 
 The human owner must approve significant technical decisions and the Technical Design.
 
 The level of approval may be lighter for low-risk changes, but architectural decisions must never be silently accepted by an agent.
-
-</required>
 
 ## Exit conditions
 
@@ -508,13 +504,11 @@ Each task should have:
 
 ## Human approval
 
-<required>
+**Mandatory approval gate: G4.**
 
 The human owner must approve the Implementation Plan before implementation begins.
 
 Approval authorises the agent to execute the defined tasks within their agreed boundaries.
-
-</required>
 
 ## Exit conditions
 
@@ -603,6 +597,8 @@ The implementation output consists of:
 
 ### Implementation Summary
 
+Template: `templates/IMPLEMENTATION-SUMMARY.md`.
+
 The summary should contain:
 
 | Section | Description |
@@ -629,7 +625,9 @@ The summary should contain:
 
 ## Human approval
 
-The human owner retains responsibility for reviewing the implementation.
+There is no separate approval gate at the end of Implementation.
+
+The human owner retains responsibility for reviewing the implementation. This code review is performed at gate G5, together with the Verification Report.
 
 The implementation phase does not authorise the agent to approve its own delivery.
 
@@ -758,15 +756,13 @@ One or more mandatory criteria are not satisfied, or a critical issue remains un
 
 ## Human approval
 
-<required>
+**Mandatory approval gate: G5.**
 
-The human owner must review and approve the Verification Report.
+The human owner must review the code changes (typically the pull request) and the Verification Report, and approve both.
 
 A Pass with Exceptions requires explicit acceptance of the documented exceptions.
 
 A Fail cannot transition to Delivery.
-
-</required>
 
 ## Exit conditions
 
@@ -866,13 +862,11 @@ The Delivery Record must contain:
 
 ## Human approval
 
-<required>
+**Mandatory approval gate: G6.**
 
 The human owner must approve delivery readiness.
 
 Any actual release or production deployment remains subject to the applicable release governance and explicit authorisation.
-
-</required>
 
 ## Exit conditions
 

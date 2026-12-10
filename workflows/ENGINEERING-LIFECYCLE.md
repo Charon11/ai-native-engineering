@@ -48,16 +48,20 @@ flowchart TD
     J --> K[Verification]
     K --> L{Verification passed?}
     L -->|No| M[Rework / Escalation]
-    M --> J
-    L -->|Yes| N{Human approval G5}
+    L -->|Yes| N{Human approval G5<br/>code review + Verification Report}
     N -->|Approved| O[Delivery Preparation]
-    N -->|Changes required| J
+    N -->|Changes required| M
+    M -->|Implementation defect| J
+    M -->|Planning issue| H
+    M -->|Design issue| F
+    M -->|Specification gap| D
+    M -->|Scope or intent issue| B
     O --> P{Delivery approval G6}
     P -->|Approved| Q[Delivery Record]
     P -->|Rejected| O
 ```
 
-The diagram represents the full Feature lifecycle. Other work classifications may use a reduced path as described in Section 5.
+The diagram represents the full Feature lifecycle. Rework is routed to the phase where the issue originates (see Section 6.3); returning to an earlier phase requires the corresponding gate to be passed again. Other work classifications may use a reduced path as described in Section 5.
 
 ## 4. Workflow Execution
 
@@ -65,7 +69,7 @@ The diagram represents the full Feature lifecycle. Other work classifications ma
 
 **Objective:** Establish a clear understanding of the requested engineering work.
 
-The Workflow Orchestrator receives the request and assigns an identifier.
+The Engineering Orchestrator receives the request and assigns an identifier.
 
 The Intake Analyst:
 
@@ -190,7 +194,9 @@ The agent must never report a successful test or check without execution evidenc
 
 **Output:** Verification Report.
 
-**Gate G5:** Human review and approval of the verification results.
+**Gate G5:** Human review of the code changes (typically the pull request) and approval of the verification results.
+
+There is no separate gate between Implementation and Verification: the human reviews the code once, at G5, with the verification evidence available.
 
 If verification fails, the workflow enters the rework process.
 
@@ -320,7 +326,7 @@ If an agent cannot proceed because of missing permissions, unavailable dependenc
 | G2 | Specification | Requirements and acceptance criteria |
 | G3 | Technical Design | Design and significant technical decisions |
 | G4 | Implementation Plan | Tasks, dependencies, and verification approach |
-| G5 | Verification | Verification Report and evidence |
+| G5 | Implementation review and Verification | Code changes (pull request), Verification Report and evidence |
 | G6 | Delivery | Delivery readiness and Delivery Record |
 
 Approval must be explicit and attributable to a human owner.

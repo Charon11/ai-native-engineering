@@ -451,13 +451,13 @@ Do not create artificial one-to-one relationships.
 
 The specification must make it possible to identify requirements without verification coverage.
 
-## 7. Technology Context — Quarkus and Vue 3
+## 7. Technology Context
 
-The current reference stack is Java / Quarkus and Vue 3.
+The specification remains technology-independent. The project's actual stack only informs which behaviours need to be specified.
 
 Technology-specific requirements may be identified when the project context makes them relevant.
 
-### Backend — Quarkus
+### Backend
 
 Consider:
 
@@ -471,9 +471,9 @@ Consider:
 - Asynchronous processing.
 - Observability requirements.
 
-Do not prescribe CDI structures, specific Quarkus extensions, or persistence implementations prematurely.
+Do not prescribe framework structures, extensions, or persistence implementations prematurely.
 
-### Frontend — Vue 3
+### Frontend
 
 Consider:
 

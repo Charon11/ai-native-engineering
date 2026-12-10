@@ -95,6 +95,8 @@ The Implementation Engineer:
 
 Implementation should favor independently verifiable increments.
 
+**Approval:** No separate gate. The code changes are reviewed by the human at G5, together with the Verification Report.
+
 ### Step 6 — Verification
 
 The Verification Engineer:
@@ -105,7 +107,7 @@ The Verification Engineer:
 - Reviews relevant quality and security checks.
 - Records evidence and outstanding limitations.
 
-**Approval:** G5 — Verification Report.
+**Approval:** G5 — Code review and Verification Report.
 
 ### Step 7 — Delivery
 
@@ -175,6 +177,9 @@ The Feature workflow is complete when:
 ## 8. Related Documents
 
 - `ENGINEERING-LIFECYCLE.md`
+- `CHANGE-WORKFLOW.md`
+- `BUG-FIX-WORKFLOW.md`
+- `TECHNICAL-INITIATIVE-WORKFLOW.md`
 - `../contracts/PHASE-CONTRACTS.md`
 - `../operating-model/AGENT-OPERATING-MODEL.md`
 - `../templates/ENGINEERING-BRIEF.md`

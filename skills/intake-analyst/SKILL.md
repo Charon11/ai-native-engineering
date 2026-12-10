@@ -110,7 +110,7 @@ Consider:
 - Existing documentation.
 - Related implementation patterns.
 
-For the current reference stack, identify relevant Quarkus backend and Vue 3 frontend components when applicable.
+Identify the relevant backend and frontend components according to the project's actual technology stack.
 
 Do not assume a particular version, library, database, authentication mechanism, or infrastructure provider.
 

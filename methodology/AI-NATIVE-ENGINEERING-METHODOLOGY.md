@@ -450,7 +450,9 @@ For each implementation task:
 
 ### Human Approval
 
-The human reviews the implementation before independent verification.
+There is no separate approval gate after implementation. The changes are made available for review (typically as a pull request) and proceed directly to independent verification.
+
+The human review of the code changes takes place at gate G5, together with the Verification Report, so that the human reviews the code once, with the verification evidence available.
 
 ---
 
@@ -515,7 +517,7 @@ The report must include:
 
 ### Human Approval
 
-The human accepts or rejects the verification results.
+The human reviews the code changes and the Verification Report together, then accepts or rejects them (gate G5).
 
 A failed verification returns the work to the appropriate earlier phase.
 
@@ -632,7 +634,7 @@ AI agents are responsible for executing explicitly assigned activities within ap
 | Draft specification | Execute | Approve |
 | Propose architecture | Execute | Decide |
 | Create implementation plan | Execute | Approve |
-| Implement code | Execute | Review |
+| Implement code | Execute | Review (at G5) |
 | Execute tests | Execute | Review evidence |
 | Perform independent verification | Execute | Accept or reject |
 | Prepare delivery | Execute | Authorize |
@@ -646,7 +648,7 @@ Human approval is required at:
 - Specification approval.
 - Significant technical design decisions.
 - Implementation Plan approval.
-- Verification acceptance.
+- Implementation review and verification acceptance (G5).
 - Delivery authorization.
 
 The human may delegate preparation and analysis, but not accountability.
