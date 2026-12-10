@@ -1,182 +1,180 @@
-# Change Workflow
+# Feature Workflow
 
-**Document:** `workflows/CHANGE-WORKFLOW.md`  
+**Document:** `workflows/FEATURE-WORKFLOW.md`  
 **Version:** 1.0  
 **Status:** Draft  
-**Work Type:** Change
+**Work Type:** Feature
 
 ## 1. Purpose
 
-This workflow defines how modifications to existing software behavior or implementation are handled.
+This workflow defines how new functionality is engineered using the AI-Native Engineering methodology.
 
-A Change modifies an existing capability without necessarily introducing an entirely new feature.
+A Feature introduces new behavior, capabilities, or user-facing functionality into an existing software system.
 
-The workflow uses a proportionate engineering approach based on scope, complexity, and risk.
+The workflow normally follows the complete engineering lifecycle.
 
 ## 2. Entry Conditions
 
-A Change workflow can start when:
+A Feature workflow can start when:
 
-- An existing system behavior or implementation has been identified for modification.
-- The expected outcome can be described.
+- An engineering request has been submitted.
+- The expected business or technical outcome can be described.
 - A Human Owner has been identified.
-- The affected project context is available or can be requested.
+- Relevant project context is accessible or can be requested.
 
-## 3. Impact Assessment
+The request does not need to contain a complete technical solution. Defining that solution is part of the workflow.
 
-During Intake and Analysis, the Intake Analyst evaluates:
+## 3. Workflow
 
-- Affected components and interfaces.
-- Existing behavior that must be preserved.
-- Dependencies and integration points.
-- Data compatibility and migration implications.
-- Security and operational impact.
-- Potential regression areas.
-- Scope and implementation complexity.
+### Step 1 — Intake and Analysis
 
-The assessment determines whether the Change can follow a simplified path or requires the full Feature-style lifecycle.
+The Intake Analyst:
 
-**Output:** Engineering Brief with impact assessment.
+- Clarifies the expected outcome.
+- Identifies users or systems affected.
+- Defines the initial scope and exclusions.
+- Identifies constraints, dependencies, and risks.
+- Proposes the Feature classification.
+- Produces the Engineering Brief.
 
-**Approval:** G1 — Engineering Brief and classification.
+**Approval:** G1 — Engineering Brief.
 
-## 4. Workflow
-
-### Step 1 — Specification
+### Step 2 — Specification
 
 The Specification Engineer:
 
-- Describes the current behavior where relevant.
-- Defines the expected new behavior.
-- Identifies behavior that must remain unchanged.
-- Defines acceptance criteria.
-- Identifies compatibility and regression requirements.
+- Defines functional requirements.
+- Defines relevant non-functional requirements.
+- Identifies normal, alternative, and error scenarios.
+- Defines measurable acceptance criteria.
+- Identifies compatibility and backward-compatibility expectations.
+- Identifies requirements requiring clarification.
 
-A complete specification may be unnecessary for a very small Change, but expected behavior and verification criteria must remain explicit.
+Each requirement and acceptance criterion receives a stable identifier.
 
-**Approval:** G2 — Specification or documented lightweight equivalent.
+**Approval:** G2 — Engineering Specification.
 
-### Step 2 — Technical Design
+### Step 3 — Technical Design
 
-The Technical Architect evaluates whether a separate design is needed.
+The Technical Architect:
 
-A lightweight design is generally sufficient when:
+- Reviews the current architecture and affected components.
+- Identifies integration points and data flows.
+- Evaluates relevant technical alternatives.
+- Defines the proposed solution.
+- Identifies security, performance, scalability, and operational concerns.
+- Documents significant decisions through ADRs.
 
-- The change follows established architecture.
-- No significant architectural decision is introduced.
-- No sensitive data or security boundary is affected.
-- The impact is limited and well understood.
+A design review must consider maintainability and consistency with existing engineering standards.
 
-A full design and ADRs are required when the Change introduces significant technical decisions, complex dependencies, or material architectural impact.
+**Approval:** G3 — Technical Design and significant ADRs.
 
-**Approval:** G3 when a significant design decision is involved.
-
-If design is not required, the rationale must be recorded.
-
-### Step 3 — Planning
+### Step 4 — Planning
 
 The Planning Engineer:
 
-- Identifies the affected code and configuration.
-- Defines implementation tasks.
-- Identifies required tests.
-- Defines regression coverage.
-- Records dependencies and risks.
+- Breaks the Feature into implementation tasks.
+- Establishes dependencies and execution order.
+- Links tasks to requirements and acceptance criteria.
+- Identifies expected code and test changes.
+- Defines the verification strategy.
+- Identifies incremental delivery opportunities.
 
-The plan may be lightweight for a small Change.
+**Approval:** G4 — Implementation Plan.
 
-**Approval:** G4 — Implementation Plan or documented lightweight equivalent.
-
-### Step 4 — Implementation
+### Step 5 — Implementation
 
 The Implementation Engineer:
 
-- Modifies the existing implementation.
-- Preserves unrelated behavior.
-- Updates automated tests.
-- Avoids unrelated refactoring.
-- Documents any discovered scope or design issue.
+- Implements the approved tasks incrementally.
+- Follows existing project conventions.
+- Adds or updates automated tests.
+- Keeps changes within the approved scope.
+- Reports deviations and blockers.
+- Produces an implementation summary.
 
-Changes should remain focused and reviewable.
+Implementation should favor independently verifiable increments.
 
-### Step 5 — Verification
+### Step 6 — Verification
 
 The Verification Engineer:
 
-- Verifies the changed behavior.
-- Checks relevant existing behavior for regressions.
-- Executes applicable automated tests.
+- Verifies all applicable acceptance criteria.
+- Executes relevant automated tests.
+- Checks regression risks.
 - Reviews relevant quality and security checks.
-- Records evidence and limitations.
-
-Verification depth must reflect the impact assessment.
+- Records evidence and outstanding limitations.
 
 **Approval:** G5 — Verification Report.
 
-### Step 6 — Delivery
+### Step 7 — Delivery
 
 The Delivery Coordinator:
 
-- Confirms the scope and verification results.
-- Checks required artefacts.
-- Records known limitations.
-- Prepares the Delivery Record.
-- Identifies release or deployment prerequisites.
+- Checks required artefacts and approvals.
+- Prepares the delivery summary.
+- Documents residual risks and known limitations.
+- Identifies release and deployment prerequisites.
+- Produces the Delivery Record.
 
 **Approval:** G6 — Delivery readiness.
 
-## 5. Change-Specific Considerations
+## 4. Feature-Specific Considerations
 
-The impact assessment should explicitly consider:
+The following topics should be evaluated when relevant:
 
-- Backward compatibility.
-- API or event contract changes.
-- Database schema and data compatibility.
-- Configuration changes.
-- Existing integrations.
-- Regression risks.
-- Operational behavior.
-- Rollback or recovery options.
+- User experience and usability.
+- API and integration compatibility.
+- Data model changes.
+- Security and authorization.
+- Performance and scalability.
+- Observability and operational support.
+- Configuration and feature flags.
+- Documentation and support requirements.
+- Migration and rollback strategy.
 
-A Change that breaks compatibility or requires a migration must be treated according to the corresponding risk, not merely its original classification.
+Not every Feature requires every consideration. Applicability must be assessed rather than assumed.
 
-## 6. Scope Control
+## 5. Incremental Delivery
 
-The workflow must prevent unrelated modifications from being introduced during implementation.
+A Feature may be split into smaller increments when this reduces risk or enables earlier verification.
 
-If the agent identifies an opportunity for refactoring or improvement outside the approved scope:
+Each increment must:
 
-- Record the observation.
-- Do not implement it automatically.
-- Propose a separate Change or Technical Initiative when appropriate.
+- Have a clear scope.
+- Be traceable to approved requirements.
+- Be independently verifiable where practical.
+- Preserve the integrity of the overall solution.
 
-## 7. Reclassification
+Splitting implementation does not automatically authorize partial production delivery.
+
+## 6. Reclassification
 
 Reclassification must be considered when:
 
-- The Change introduces substantial new functionality.
-- Investigation reveals an existing defect as the actual problem.
-- The modification requires broad architectural or technical work.
-- The scope or risk becomes materially larger than initially assessed.
+- The Feature is discovered to be a small modification of existing behavior.
+- The request is actually a defect correction.
+- The work expands into a broader technical initiative.
+- The scope or risk changes materially.
 
-The Human Owner approves the revised classification.
+The Human Owner approves the new classification and any resulting workflow changes.
 
-## 8. Completion Criteria
+## 7. Completion Criteria
 
-The Change workflow is complete when:
+The Feature workflow is complete when:
 
-- The approved modification is implemented.
-- Existing behavior that must be preserved has been considered.
+- Approved requirements are addressed.
 - Applicable acceptance criteria are verified.
-- Regression checks have been executed.
-- Required approvals are obtained.
-- Limitations and risks are documented.
+- Required technical decisions are documented.
+- Implementation and tests are available.
+- Verification evidence is recorded.
+- Known limitations and risks are documented.
+- Required human approvals are obtained.
 - The Delivery Record is complete.
 
-## 9. Related Documents
+## 8. Related Documents
 
 - `ENGINEERING-LIFECYCLE.md`
-- `FEATURE-WORKFLOW.md`
 - `../contracts/PHASE-CONTRACTS.md`
 - `../operating-model/AGENT-OPERATING-MODEL.md`
 - `../templates/ENGINEERING-BRIEF.md`
